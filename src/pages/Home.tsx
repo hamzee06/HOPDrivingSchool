@@ -53,6 +53,7 @@ export default function Home() {
         title="HOP Driving School | Driving Lessons & Test Preparation"
         description="Professional driving lessons for learners of every level. Automatic and manual lessons, test preparation and flexible booking with HOP Driving School."
         path="/"
+        noindex={siteConfig.launch.preview}
         jsonLd={[localBusinessSchema(), faqSchema(faqs)]}
       />
       <Hero />

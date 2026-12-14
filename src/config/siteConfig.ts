@@ -25,6 +25,9 @@ export const siteConfig = {
   /** Production URL, no trailing slash. Used for canonical URLs, sitemap and Open Graph. */
   url: 'https://www.example.co.uk',
   locale: 'en_GB',
+
+  /** Staged launch preview: keeps the site out of search engines. Set to false when the full site goes live. */
+  launch: { preview: true },
   logo: '/favicon.svg',
   ogImage: '/images/hero-driver.jpg',
 
