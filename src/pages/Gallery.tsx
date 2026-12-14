@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import Seo from '../utils/Seo'
+import { Stagger, StaggerItem } from '../components/Stagger'
 import { PageHero } from '../components/Section'
 import CtaBand from '../components/CtaBand'
 import Lightbox, { type GalleryItem } from '../components/Lightbox'
@@ -20,19 +22,19 @@ export default function Gallery() {
       <section className="section">
         <div className="container-x">
           <p className="mb-8 rounded-xl border border-dashed border-line bg-mist p-4 text-sm text-muted">These are stock photographs used as placeholders. Replace them with genuine HOP lesson, vehicle and student images (with permission) in <code>src/pages/Gallery.tsx</code>.</p>
-          <ul className="grid auto-rows-[220px] gap-4 sm:grid-cols-3">
+          <Stagger as="ul" className="grid auto-rows-[220px] gap-4 sm:grid-cols-3">
             {items.map((it, i) => (
-              <li key={it.src} className={it.span ?? ''}>
+              <StaggerItem as="li" key={it.src} className={it.span ?? ''}>
                 <button onClick={() => setOpen(i)} className="group relative block h-full w-full overflow-hidden rounded-2xl" aria-label={`Open image: ${it.alt}`}>
                   <img src={it.src} alt={it.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   <span className="absolute inset-0 bg-navy/0 transition group-hover:bg-navy/20" />
                 </button>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         </div>
       </section>
-      {open !== null && <Lightbox items={items} index={open} onClose={() => setOpen(null)} onChange={setOpen} />}
+      <AnimatePresence>{open !== null && <Lightbox items={items} index={open} onClose={() => setOpen(null)} onChange={setOpen} />}</AnimatePresence>
       <CtaBand />
     </>
   )

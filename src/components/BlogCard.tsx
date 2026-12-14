@@ -10,13 +10,13 @@ export default function BlogCard({ post }: { post: Post }) {
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-3 text-xs font-semibold text-muted">
-          <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand">{post.category}</span>
+          <span className="rounded-full bg-brand-50 px-2.5 py-1 text-navy">{post.category}</span>
           <time dateTime={post.date}>{fmtDate(post.date)}</time>
           <span className="flex items-center gap-1"><Clock size={12} />{post.readMins} min</span>
         </div>
-        <h3 className="mt-3 text-lg font-bold leading-snug"><Link to={`/blog/${post.slug}`} className="hover:text-brand">{post.title}</Link></h3>
+        <h3 className="mt-3 text-lg font-bold leading-snug"><Link to={`/blog/${post.slug}`} className="hover:underline underline-offset-4">{post.title}</Link></h3>
         <p className="mt-2 flex-1 text-[0.93rem] leading-relaxed text-muted">{post.excerpt}</p>
-        <Link to={`/blog/${post.slug}`} className="mt-4 text-sm font-bold text-brand hover:underline">Read More →</Link>
+        <Link to={`/blog/${post.slug}`} className="mt-4 text-sm font-bold text-navy hover:underline">Read More →</Link>
       </div>
     </article>
   )

@@ -17,7 +17,7 @@ export default function SuccessStories() {
         <div className="container-x">
           {stories.length === 0 ? (
             <div className="card mx-auto max-w-2xl p-10 text-center">
-              <Trophy size={44} className="mx-auto text-brand" />
+              <Trophy size={44} className="mx-auto text-navy" />
               <h2 className="mt-4 text-2xl font-extrabold">Our first success stories are coming soon</h2>
               <p className="mt-3 text-muted">We only publish genuine results and photographs that students have agreed to share. Be part of the first chapter.</p>
               <Button to="/contact#booking" className="mt-6">Start your journey</Button>

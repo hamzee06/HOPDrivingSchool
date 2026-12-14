@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import Seo from '../utils/Seo'
+import ParallaxImage from '../components/ParallaxImage'
+import Reveal from '../components/Reveal'
+import { Stagger, StaggerItem } from '../components/Stagger'
 import BlogCard from '../components/BlogCard'
 import CtaBand from '../components/CtaBand'
 import { fmtDate, getPost, posts } from '../data/blogs'
@@ -36,14 +39,14 @@ export default function BlogDetails() {
           </div>
         </header>
         <div className="container-x max-w-3xl py-12">
-          <img src={p.image} alt="" style={{ objectPosition: p.imagePos }} className="mb-10 aspect-[16/8] w-full rounded-2xl object-cover" />
+          <ParallaxImage src={p.image} alt="" pos={p.imagePos} className="mb-10 aspect-[16/8] w-full rounded-2xl" />
           <div className="space-y-5 text-[1.05rem] leading-relaxed text-ink">
-            {p.body.map((b, i) => b.type === 'h2' ? <h2 key={i} className="!mt-10 text-2xl font-extrabold">{b.text}</h2> : b.type === 'p' ? <p key={i}>{b.text}</p> : <ul key={i} className="list-disc space-y-2 pl-6 marker:text-brand">{b.items.map((it) => <li key={it}>{it}</li>)}</ul>)}
+            {p.body.map((b, i) => <Reveal key={i} y={16}>{b.type === 'h2' ? <h2 className="!mt-10 text-2xl font-extrabold">{b.text}</h2> : b.type === 'p' ? <p>{b.text}</p> : <ul className="list-disc space-y-2 pl-6 marker:text-navy">{b.items.map((it) => <li key={it}>{it}</li>)}</ul>}</Reveal>)}
           </div>
         </div>
       </article>
       <section className="section bg-mist">
-        <div className="container-x"><h2 className="mb-8 text-2xl font-extrabold">Related articles</h2><div className="grid gap-6 md:grid-cols-3">{related.map((r) => <BlogCard key={r.slug} post={r} />)}</div></div>
+        <div className="container-x"><h2 className="mb-8 text-2xl font-extrabold">Related articles</h2><Stagger className="grid gap-6 md:grid-cols-3">{related.map((r) => <StaggerItem key={r.slug}><BlogCard post={r} /></StaggerItem>)}</Stagger></div>
       </section>
       <CtaBand />
     </>

@@ -4,8 +4,11 @@ import { ArrowRight, CalendarCheck, Car, CheckCircle2, HeartHandshake, MapPin, S
 import Seo from '../utils/Seo'
 import Hero from '../components/Hero'
 import Marquee from '../components/Marquee'
-import ImageReveal from '../components/ImageReveal'
 import SplitText from '../components/SplitText'
+import StatementText from '../components/StatementText'
+import ScrubBar from '../components/ScrubBar'
+import ParallaxImage from '../components/ParallaxImage'
+import { Stagger, StaggerItem } from '../components/Stagger'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { SectionHeading } from '../components/Section'
@@ -61,7 +64,7 @@ export default function Home() {
             const Icon = trustIcons[t.icon]
             return (
               <div key={t.title} className="flex items-center gap-3.5">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand"><Icon size={24} /></span>
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy text-brand"><Icon size={24} /></span>
                 <div><p className="font-display font-bold leading-tight text-navy">{t.title}</p><p className="text-sm text-muted">{t.text}</p></div>
               </div>
             )
@@ -71,17 +74,25 @@ export default function Home() {
 
       <Marquee items={['Your Journey', 'Your Confidence', 'Your Licence', 'Learn to Drive', 'Build Confidence', 'Get on the Road']} />
 
+      {/* Statement */}
+      <section className="section" aria-label="Our approach">
+        <div className="container-x max-w-5xl text-center">
+          <span className="eyebrow">Our approach</span>
+          <StatementText className="font-display text-3xl font-bold leading-snug tracking-tight sm:text-4xl lg:text-5xl" text="We help every learner build the skills, judgement and confidence to drive safely for life, one calm, well-planned lesson at a time, from your very first session to test day." />
+        </div>
+      </section>
+
       {/* E. About */}
-      <section className="section">
+      <section className="pb-16 sm:pb-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <ImageReveal src="/images/suv-road.jpg" alt="A family-sized car parked on a quiet road" className="aspect-[4/3.3] rounded-3xl shadow-card" />
+          <ParallaxImage src="/images/suv-road.jpg" alt="A family-sized car parked on a quiet road" className="aspect-[4/3.3] rounded-3xl shadow-card" />
           <Reveal delay={0.1}>
             <span className="eyebrow">About HOP</span>
-            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl"><SplitText text="More Than Driving Lessons. Building Confident Drivers." highlight="Building Confident Drivers." highlightClass="text-brand" /></h2>
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl"><SplitText text="More Than Driving Lessons. Building Confident Drivers." highlight="Building Confident Drivers." highlightClass="mark-yellow" /></h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">HOP Driving School helps learners of every background become safe, confident and independent drivers — with lessons shaped around how you learn best.</p>
             <ul className="mt-6 space-y-3">
               {['A commitment to safe driving', 'Professional, patient instruction', 'Lessons shaped around individual learning needs', 'Building real confidence, not just test technique', 'Preparing you for real-world driving'].map((t) => (
-                <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-brand" size={20} /><span>{t}</span></li>
+                <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-navy" size={20} /><span>{t}</span></li>
               ))}
             </ul>
             <Button to="/about" className="mt-8">Read More <ArrowRight size={16} /></Button>
@@ -97,58 +108,62 @@ export default function Home() {
             <Button to="/courses" variant="outline" className="mb-10">View all courses</Button>
           </div>
           <h2 id="courses-h" className="sr-only">Driving courses</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((c, i) => <Reveal key={c.slug} delay={(i % 3) * 0.06}><CourseCard course={c} /></Reveal>)}
-          </div>
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((c) => <StaggerItem key={c.slug}><CourseCard course={c} /></StaggerItem>)}
+          </Stagger>
         </div>
       </section>
 
       {/* G. Why */}
       <section className="section">
         <div className="container-x">
-          <SectionHeading center eyebrow="Why HOP" title="Why Learners Choose HOP Driving School" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {why.map(({ Icon, t, d }, i) => (
-              <Reveal key={t} delay={(i % 3) * 0.06}>
-                <div className="card group h-full p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift">
-                  <span className="grid size-12 place-items-center rounded-xl bg-brand-50 text-brand transition group-hover:bg-brand group-hover:text-white"><Icon size={24} /></span>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow="Why HOP" title="Why Learners Choose HOP Driving School" />
+            <Button to="/contact#booking" className="mb-10">Request a Lesson <ArrowRight size={16} /></Button>
+          </div>
+          <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {why.map(({ Icon, t, d }) => (
+              <StaggerItem key={t}>
+                <div className="group h-full rounded-2xl bg-mist p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lift hover:ring-1 hover:ring-navy/10">
+                  <span className="grid size-12 place-items-center rounded-xl bg-navy text-brand transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-110 group-hover:bg-brand group-hover:text-navy"><Icon size={24} /></span>
                   <h3 className="mt-5 text-lg font-bold">{t}</h3>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{d}</p>
                 </div>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       {/* H. How it works */}
-      <section className="section bg-navy text-white">
+      <section className="on-dark section bg-navy text-white">
         <div className="container-x">
           <SectionHeading light eyebrow="How it works" title="Three simple steps to get started" />
+          <ScrubBar className="mb-6 hidden md:block" />
           <ol className="grid gap-5 md:grid-cols-3">
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.12}>
                 <li className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 transition duration-300 hover:-translate-y-1 hover:bg-white/10">
                   <motion.span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left bg-brand" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 + i * 0.3, ease: 'easeOut' }} />
-                  <span className="font-display text-5xl font-extrabold text-sky">{s.n}</span>
+                  <span className="font-display text-6xl font-extrabold text-brand">{s.n}</span>
                   <h3 className="mt-4 text-xl font-bold !text-white">{s.t}</h3>
                   <p className="mt-2 text-white/70">{s.d}</p>
                 </li>
               </Reveal>
             ))}
           </ol>
-          <div className="mt-10"><Button to="/contact#booking" size="lg" variant="white">Start Learning Today</Button></div>
+          <div className="mt-10"><Button to="/contact#booking" size="lg">Start Learning Today <ArrowRight size={18} /></Button></div>
         </div>
       </section>
 
       {/* I. Instructors */}
-      <section className="section">
+      <section className="on-dark section bg-navy text-white">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Our team" title="Meet Our Instructors" text="Placeholder profiles are shown until HOP supplies verified names, photographs and qualifications." />
-            <Button to="/instructors" variant="outline" className="mb-10">Meet Our Team</Button>
+            <SectionHeading light eyebrow="Our team" title="Meet Our Professional Instructors" text="Placeholder profiles are shown until HOP supplies verified names, photographs and qualifications." />
+            <Button to="/instructors" variant="white" className="mb-10">Meet Our Team <ArrowRight size={16} /></Button>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">{instructors.map((i, k) => <Reveal key={i.slug + k} delay={k * 0.06}><InstructorCard i={i} /></Reveal>)}</div>
+          <Stagger className="grid gap-6 md:grid-cols-3">{instructors.map((i, k) => <StaggerItem key={i.slug + k}><InstructorCard i={i} dark /></StaggerItem>)}</Stagger>
         </div>
       </section>
 
@@ -156,7 +171,7 @@ export default function Home() {
       <section className="section bg-mist">
         <div className="container-x">
           <SectionHeading eyebrow="Reviews" title="What our learners say" text={siteConfig.reviews.useSamples ? 'These are clearly labelled sample layouts — genuine HOP reviews will replace them.' : undefined} />
-          <div className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => <Reveal key={i} delay={i * 0.06}><TestimonialCard t={t} /></Reveal>)}</div>
+          <Stagger className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => <StaggerItem key={i}><TestimonialCard t={t} /></StaggerItem>)}</Stagger>
           {siteConfig.reviews.googleReviewsUrl && <div className="mt-8"><Button href={siteConfig.reviews.googleReviewsUrl} external variant="outline">Read our Google reviews</Button></div>}
         </div>
       </section>
@@ -194,8 +209,8 @@ export default function Home() {
             {areas.map((a, i) => (
               <Reveal key={a.slug} delay={i * 0.05}>
                 <Link to={`/areas-covered/${a.slug}`} className="card group flex h-full items-start gap-4 p-5 transition hover:-translate-y-1 hover:shadow-lift">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand"><MapPin size={22} /></span>
-                  <div><h3 className="font-bold group-hover:text-brand">{a.name}</h3><p className="mt-1 text-sm text-muted">{a.confirmed ? a.postcodes : 'Coverage to be confirmed'}</p></div>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-brand"><MapPin size={22} /></span>
+                  <div><h3 className="font-bold group-hover:underline underline-offset-4">{a.name}</h3><p className="mt-1 text-sm text-muted">{a.confirmed ? a.postcodes : 'Coverage to be confirmed'}</p></div>
                 </Link>
               </Reveal>
             ))}
@@ -210,7 +225,7 @@ export default function Home() {
             <SectionHeading eyebrow="Latest from the blog" title="Tips, guides and test advice" />
             <Button to="/blog" variant="outline" className="mb-10">All articles</Button>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">{posts.slice(0, 3).map((p, i) => <Reveal key={p.slug} delay={i * 0.06}><BlogCard post={p} /></Reveal>)}</div>
+          <Stagger className="grid gap-6 md:grid-cols-3">{posts.slice(0, 3).map((p) => <StaggerItem key={p.slug}><BlogCard post={p} /></StaggerItem>)}</Stagger>
         </div>
       </section>
 

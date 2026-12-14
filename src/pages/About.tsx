@@ -1,6 +1,8 @@
 import { HeartHandshake, ShieldCheck, Target, UserCheck } from 'lucide-react'
 import Seo from '../utils/Seo'
 import Reveal from '../components/Reveal'
+import ParallaxImage from '../components/ParallaxImage'
+import { Stagger, StaggerItem } from '../components/Stagger'
 import { PageHero, SectionHeading } from '../components/Section'
 import CtaBand from '../components/CtaBand'
 import { siteConfig } from '../config/siteConfig'
@@ -19,9 +21,7 @@ export default function About() {
       <PageHero eyebrow="About us" title="More Than Driving Lessons. Building Confident Drivers." text="HOP Driving School exists to help learners become safe, independent and confident on the road." crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <img src="/images/hero-driver.jpg" alt="Learner driver at the wheel" loading="lazy" className="aspect-[4/3.2] w-full rounded-3xl object-cover shadow-card" />
-          </Reveal>
+          <ParallaxImage src="/images/hero-driver.jpg" alt="Learner driver at the wheel" className="aspect-[4/3.2] rounded-3xl shadow-card" />
           <Reveal delay={0.08}>
             <h2 className="text-3xl font-extrabold">Our story</h2>
             <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
@@ -35,13 +35,13 @@ export default function About() {
       <section className="section bg-mist">
         <div className="container-x">
           <SectionHeading center eyebrow="What we stand for" title="Our commitments" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map(({ Icon, t, d }, i) => (
-              <Reveal key={t} delay={i * 0.05}>
-                <div className="card h-full p-6"><span className="grid size-12 place-items-center rounded-xl bg-brand-50 text-brand"><Icon size={24} /></span><h3 className="mt-4 text-lg font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p></div>
-              </Reveal>
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map(({ Icon, t, d }) => (
+              <StaggerItem key={t}>
+                <div className="card h-full p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lift"><span className="grid size-12 place-items-center rounded-xl bg-navy text-brand"><Icon size={24} /></span><h3 className="mt-4 text-lg font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p></div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
       <CtaBand />

@@ -17,7 +17,7 @@ const resources = [
 ]
 
 const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `relative rounded-lg px-3 py-2 text-[0.92rem] font-semibold transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-brand after:transition-transform after:duration-300 hover:text-brand hover:after:scale-x-100 ${isActive ? 'text-brand after:scale-x-100' : 'text-navy after:scale-x-0'}`
+  `relative rounded-lg px-3 py-2 text-[0.92rem] font-semibold transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-navy after:transition-transform after:duration-300 hover:underline underline-offset-4 hover:after:scale-x-100 ${isActive ? 'text-navy after:scale-x-100' : 'text-navy after:scale-x-0'}`
 
 function Dropdown({ label, items, to }: { label: string; items: { to: string; label: string }[]; to?: string }) {
   const [open, setOpen] = useState(false)
@@ -37,7 +37,7 @@ function Dropdown({ label, items, to }: { label: string; items: { to: string; la
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 rounded-lg px-3 py-2 text-[0.92rem] font-semibold text-navy transition-colors hover:text-brand"
+        className="flex items-center gap-1 rounded-lg px-3 py-2 text-[0.92rem] font-semibold text-navy transition-colors hover:underline underline-offset-4"
       >
         {label}
         <ChevronDown size={15} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -48,12 +48,12 @@ function Dropdown({ label, items, to }: { label: string; items: { to: string; la
           <ul className="card min-w-72 p-2 shadow-lift">
             {to && (
               <li>
-                <Link to={to} className="block rounded-lg px-3 py-2 text-sm font-bold text-brand hover:bg-brand-50">View all →</Link>
+                <Link to={to} className="block rounded-lg px-3 py-2 text-sm font-bold text-navy hover:bg-brand-50">View all →</Link>
               </li>
             )}
             {items.map((i) => (
               <li key={i.to}>
-                <Link to={i.to} className="block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-mist hover:text-brand">{i.label}</Link>
+                <Link to={i.to} className="block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-mist hover:underline underline-offset-4">{i.label}</Link>
               </li>
             ))}
           </ul>
@@ -126,7 +126,7 @@ export default function Navbar() {
                 </button>
                 {sub === label && (
                   <ul className="pb-3 pl-3">
-                    {items.map((i) => <li key={i.to}><Link to={i.to} className="block py-2 text-[0.95rem] font-medium text-muted hover:text-brand">{i.label}</Link></li>)}
+                    {items.map((i) => <li key={i.to}><Link to={i.to} className="block py-2 text-[0.95rem] font-medium text-muted hover:underline underline-offset-4">{i.label}</Link></li>)}
                   </ul>
                 )}
               </div>

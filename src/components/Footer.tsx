@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Facebook, Instagram, Youtube } from './BrandIcons'
 import Logo from './Logo'
+import { Stagger, StaggerItem } from './Stagger'
 import { hasAddress, hasEmail, hasPhone, siteConfig, telHref } from '../config/siteConfig'
 import { courses } from '../data/courses'
 import { locations } from '../data/locations'
@@ -21,8 +22,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-white">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+      <Stagger className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
+        <StaggerItem className="lg:col-span-2">
           <Link to="/"><Logo light /></Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{siteConfig.description} {siteConfig.tagline}</p>
           {socials.length > 0 && (
@@ -32,16 +33,16 @@ export default function Footer() {
               ))}
             </div>
           )}
-        </div>
-        <div>
+        </StaggerItem>
+        <StaggerItem>
           <h2 className={h}>Explore</h2>
           <ul className="space-y-2.5">{nav.map(([to, t]) => <li key={to}><Link to={to} className={l}>{t}</Link></li>)}</ul>
-        </div>
-        <div>
+        </StaggerItem>
+        <StaggerItem>
           <h2 className={h}>Courses</h2>
           <ul className="space-y-2.5">{courses.slice(0, 7).map((c) => <li key={c.slug}><Link to={`/courses/${c.slug}`} className={l}>{c.title}</Link></li>)}</ul>
-        </div>
-        <div>
+        </StaggerItem>
+        <StaggerItem>
           <h2 className={h}>Get in touch</h2>
           <ul className="space-y-3 text-sm text-white/70">
             {hasPhone() && <li className="flex gap-2"><Phone size={16} className="mt-0.5 shrink-0" /><a href={telHref()} className="hover:text-white">{contact.phone}</a></li>}
@@ -53,8 +54,8 @@ export default function Footer() {
           <ul className="space-y-2">
             {areas.length ? areas.map((a) => <li key={a.slug}><Link to={`/areas-covered/${a.slug}`} className={l}>{a.name}</Link></li>) : <li><Link to="/areas-covered" className={l}>See areas we cover</Link></li>}
           </ul>
-        </div>
-      </div>
+        </StaggerItem>
+      </Stagger>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-sm text-white/60 sm:flex-row">
           <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>

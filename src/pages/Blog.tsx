@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import Seo from '../utils/Seo'
 import { PageHero } from '../components/Section'
 import BlogCard from '../components/BlogCard'
@@ -17,9 +18,17 @@ export default function Blog() {
       <section className="section">
         <div className="container-x">
           <div role="group" aria-label="Filter articles by category" className="mb-8 flex flex-wrap gap-2">
-            {cats.map((c) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${cat === c ? 'border-brand bg-brand text-white' : 'border-line bg-white text-navy hover:border-brand hover:text-brand'}`}>{c}</button>)}
+            {cats.map((c) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${cat === c ? 'border-navy bg-brand text-navy' : 'border-line bg-white text-navy hover:border-navy hover:underline underline-offset-4'}`}>{c}</button>)}
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((p) => <BlogCard key={p.slug} post={p} />)}</div>
+          <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {list.map((p) => (
+                <motion.div key={p.slug} layout initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>
+                  <BlogCard post={p} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
       <CtaBand />

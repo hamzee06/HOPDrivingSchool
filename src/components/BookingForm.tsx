@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { AlertTriangle, CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react'
+import { AlertTriangle, Loader2, Mail, MessageCircle } from 'lucide-react'
 import Button from './Button'
+import CheckDraw from './CheckDraw'
 import { hasEmail, hasWhatsApp, siteConfig, whatsappHref } from '../config/siteConfig'
 import { courses } from '../data/courses'
 
@@ -101,7 +102,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
   if (status === 'success') {
     return (
       <div role="status" className="card p-8 text-center">
-        <CheckCircle2 className="mx-auto text-brand" size={48} />
+        <CheckDraw />
         <h3 className="mt-4 text-2xl font-bold">Thanks — your request has been sent</h3>
         <p className="mt-2 text-muted">We will get back to you to confirm availability. Your lesson is not booked until we confirm it with you.</p>
         <Button variant="outline" className="mt-6" onClick={() => setStatus('idle')}>Send another request</Button>
@@ -158,8 +159,8 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
         </div>
         <div className="sm:col-span-2">
           <label className="flex items-start gap-3 text-sm text-ink">
-            <input id="f-consent" type="checkbox" className="mt-1 size-4 accent-brand" checked={v.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} />
-            <span>I agree to HOP Driving School contacting me about this enquiry, as described in the <Link to="/privacy-policy" className="font-semibold text-brand underline">Privacy Policy</Link>.{req}</span>
+            <input id="f-consent" type="checkbox" className="mt-1 size-4 accent-neutral-900" checked={v.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} />
+            <span>I agree to HOP Driving School contacting me about this enquiry, as described in the <Link to="/privacy-policy" className="font-semibold text-navy underline">Privacy Policy</Link>.{req}</span>
           </label><Err k="consent" />
         </div>
         {siteKey && <div className="sm:col-span-2" ref={tsRef} />}
@@ -172,7 +173,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
         </div>
       )}
       {status === 'unconfigured' && (
-        <div role="alert" className="mt-5 rounded-xl border border-brand/30 bg-brand-50 p-4 text-sm text-navy">
+        <div role="alert" className="mt-5 rounded-xl border border-line bg-brand-50 p-4 text-sm text-navy">
           <p className="flex gap-2 font-bold"><AlertTriangle size={18} className="shrink-0" /> Your request has NOT been sent.</p>
           <p className="mt-1">Online form delivery isn’t connected on this site yet. You can send the same details using one of these options instead:</p>
           <div className="mt-3 flex flex-wrap gap-2">

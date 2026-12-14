@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import Seo from '../utils/Seo'
 import Button from '../components/Button'
+import { Stagger, StaggerItem } from '../components/Stagger'
 import { PageHero } from '../components/Section'
 import FAQAccordion from '../components/FAQAccordion'
 import CtaBand from '../components/CtaBand'
@@ -19,9 +20,9 @@ function Shell({ title, path, desc, lead, children }: { title: string; path: str
   )
 }
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="card flex items-center justify-between gap-3 p-4 font-semibold text-navy transition hover:border-brand hover:text-brand">{children}<ExternalLink size={16} className="shrink-0" /></a>
+  <a href={href} target="_blank" rel="noopener noreferrer" className="card flex items-center justify-between gap-3 p-4 font-semibold text-navy transition hover:border-navy hover:underline underline-offset-4">{children}<ExternalLink size={16} className="shrink-0" /></a>
 )
-const note = <p className="text-sm text-muted">Test rules, fees and procedures are set by the DVSA and can change. Always check <a className="font-semibold text-brand underline" href="https://www.gov.uk/driving-test" target="_blank" rel="noopener noreferrer">GOV.UK</a> for the latest official information.</p>
+const note = <p className="text-sm text-muted">Test rules, fees and procedures are set by the DVSA and can change. Always check <a className="font-semibold text-navy underline" href="https://www.gov.uk/driving-test" target="_blank" rel="noopener noreferrer">GOV.UK</a> for the latest official information.</p>
 
 export function ShowMeTellMe() {
   return (
@@ -58,7 +59,7 @@ export function TestPreparation() {
   const steps = [['Be test-ready', 'Your instructor can run mock tests so you know where you stand before booking.'], ['Book your test', 'Book on GOV.UK once you have passed your theory test and feel ready.'], ['Know the format', 'Eyesight check, a Show Me, Tell Me question, general driving, independent driving of around 20 minutes, and a manoeuvre.'], ['Practise test routes', 'Familiarity with local roads helps you focus on driving instead of navigating.'], ['Manage nerves', 'Sleep well, eat beforehand and arrive early. A calm start makes a big difference.']]
   return (
     <Shell title="Driving Test Preparation" path="/resources/driving-test-preparation" desc="How to prepare for the UK practical driving test: format, preparation steps and tips." lead="A clear plan helps you walk into your practical test calm and ready.">
-      <ol className="space-y-4">{steps.map(([t, d], i) => <li key={t} className="card flex gap-4 p-5"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-bold text-white">{i + 1}</span><div><h2 className="text-lg font-bold">{t}</h2><p className="text-muted">{d}</p></div></li>)}</ol>
+      <Stagger as="ol" className="space-y-4">{steps.map(([t, d], i) => <StaggerItem as="li" key={t} className="card flex gap-4 p-5"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-bold text-white">{i + 1}</span><div><h2 className="text-lg font-bold">{t}</h2><p className="text-muted">{d}</p></div></StaggerItem>)}</Stagger>
       <div className="flex flex-wrap gap-3"><Button to="/resources/show-me-tell-me" variant="outline">Show Me, Tell Me</Button><Button to="/courses/practical-test-preparation">Test preparation course</Button><Button to="/blog/what-happens-during-a-practical-driving-test" variant="outline">What happens on test day</Button></div>
       {note}
     </Shell>
@@ -71,10 +72,10 @@ export function FastTrack() {
       <div className="space-y-4 text-lg leading-relaxed text-muted">
         <p>Only the official DVSA service on GOV.UK issues real test bookings. Cancelled slots appear there as other candidates change their dates, so checking regularly can help you find an earlier test.</p>
         <p>You can also consider test centres within a reasonable distance of where you learn — your instructor can advise which centres suit your routes.</p>
-        <p className="rounded-xl border border-brand/30 bg-brand-50 p-4 text-base text-navy"><strong>Be careful:</strong> some third-party websites resell test slots at inflated prices. Always book through GOV.UK.</p>
+        <p className="rounded-xl border border-line bg-brand-50 p-4 text-base text-navy"><strong>Be careful:</strong> some third-party websites resell test slots at inflated prices. Always book through GOV.UK.</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2"><Ext href="https://www.gov.uk/book-driving-test">Book or change your practical test</Ext><Ext href="https://www.gov.uk/driving-test">Driving test on GOV.UK</Ext></div>
-      <p className="text-muted">HOP does not currently publish live test dates here. Our <Link to="/courses/intensive-driving-courses" className="font-semibold text-brand underline">intensive courses</Link> can be timed around a test date once you have one.</p>
+      <p className="text-muted">HOP does not currently publish live test dates here. Our <Link to="/courses/intensive-driving-courses" className="font-semibold text-navy underline">intensive courses</Link> can be timed around a test date once you have one.</p>
       {note}
     </Shell>
   )
