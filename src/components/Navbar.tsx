@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import Logo from './Logo'
@@ -16,7 +17,7 @@ const resources = [
 ]
 
 const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-2 text-[0.92rem] font-semibold transition-colors hover:text-brand ${isActive ? 'text-brand' : 'text-navy'}`
+  `relative rounded-lg px-3 py-2 text-[0.92rem] font-semibold transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-brand after:transition-transform after:duration-300 hover:text-brand hover:after:scale-x-100 ${isActive ? 'text-brand after:scale-x-100' : 'text-navy after:scale-x-0'}`
 
 function Dropdown({ label, items, to }: { label: string; items: { to: string; label: string }[]; to?: string }) {
   const [open, setOpen] = useState(false)
@@ -41,8 +42,9 @@ function Dropdown({ label, items, to }: { label: string; items: { to: string; la
         {label}
         <ChevronDown size={15} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
+      <AnimatePresence>
       {open && (
-        <div className="absolute left-0 top-full z-50 pt-2">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: 0.18 }} className="absolute left-0 top-full z-50 pt-2">
           <ul className="card min-w-72 p-2 shadow-lift">
             {to && (
               <li>
@@ -55,8 +57,9 @@ function Dropdown({ label, items, to }: { label: string; items: { to: string; la
               </li>
             ))}
           </ul>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   )
 }
@@ -109,8 +112,9 @@ export default function Navbar() {
         </div>
       </div>
 
+      <AnimatePresence>
       {mobile && (
-        <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white xl:hidden">
+        <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white xl:hidden">
           <div className="container-x flex flex-col py-4">
             {[['/', 'Home'], ['/about', 'About'], ['/areas-covered', 'Areas Covered'], ['/instructors', 'Instructors'], ['/blog', 'Blog'], ['/contact', 'Contact']].map(([to, l]) => (
               <Link key={to} to={to} className="border-b border-line py-3.5 font-display text-lg font-bold text-navy">{l}</Link>
@@ -129,8 +133,9 @@ export default function Navbar() {
             ))}
             <Button to="/contact#booking" size="lg" className="mt-6">Book Your Lesson</Button>
           </div>
-        </nav>
+        </motion.nav>
       )}
+      </AnimatePresence>
     </header>
   )
 }

@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
-type Variant = 'primary' | 'dark' | 'outline' | 'light' | 'ghostLight' | 'lime'
+type Variant = 'primary' | 'dark' | 'outline' | 'light' | 'ghostLight' | 'white'
 const styles: Record<Variant, string> = {
-  primary: 'bg-brand text-white hover:bg-brand-600 shadow-sm',
+  primary: 'btn-shine bg-brand text-white hover:bg-brand-600 shadow-sm',
   dark: 'bg-navy text-white hover:bg-navy-700',
   outline: 'border border-navy/20 bg-white text-navy hover:border-brand hover:text-brand',
   light: 'bg-white text-navy hover:bg-mist',
   ghostLight: 'border border-white/30 text-white hover:bg-white/10',
-  lime: 'bg-lime text-navy hover:brightness-95',
+  white: 'bg-white text-navy hover:bg-brand-50',
 }
 
 interface Props {

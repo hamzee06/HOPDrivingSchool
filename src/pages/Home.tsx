@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, CalendarCheck, Car, CheckCircle2, HeartHandshake, MapPin, ShieldCheck, Star, Tags, UserCheck, Wallet } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ArrowRight, CalendarCheck, Car, CheckCircle2, HeartHandshake, MapPin, ShieldCheck, UserCheck, Wallet } from 'lucide-react'
 import Seo from '../utils/Seo'
+import Hero from '../components/Hero'
+import Marquee from '../components/Marquee'
+import ImageReveal from '../components/ImageReveal'
+import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { SectionHeading } from '../components/Section'
@@ -35,41 +39,6 @@ const steps = [
   { n: '03', t: 'Learn and Progress', d: 'Build your driving skills with professional guidance.' },
 ]
 
-function Hero() {
-  const reduce = useReducedMotion()
-  const fade = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: d } })
-  return (
-    <section className="relative overflow-hidden bg-navy text-white" aria-labelledby="hero-title">
-      <div className="container-x grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-        <div>
-          <motion.span {...fade(0)} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-lime"><span className="size-1.5 rounded-full bg-lime" />{siteConfig.tagline}</motion.span>
-          <motion.h1 {...fade(0.08)} id="hero-title" className="mt-5 text-4xl font-extrabold leading-[1.06] !text-white sm:text-5xl lg:text-[3.5rem]">
-            Learn to Drive. <span className="text-lime">Build Confidence.</span> Get on the Road.
-          </motion.h1>
-          <motion.p {...fade(0.16)} className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
-            Professional driving lessons designed around you. Learn essential driving skills, gain confidence and prepare for your driving test with HOP Driving School.
-          </motion.p>
-          <motion.div {...fade(0.24)} className="mt-8 flex flex-wrap gap-3">
-            <Button to="/contact#booking" size="lg">Book Your First Lesson <ArrowRight size={18} /></Button>
-            <Button to="/courses" size="lg" variant="ghostLight">Explore Our Courses</Button>
-          </motion.div>
-          <motion.ul {...fade(0.32)} className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-            {['Beginners welcome', 'Personalised lessons', 'Test preparation'].map((t) => <li key={t} className="flex items-center gap-2"><CheckCircle2 size={16} className="text-lime" />{t}</li>)}
-          </motion.ul>
-        </div>
-        <motion.div {...(reduce ? {} : { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.7, delay: 0.1 } })} className="relative">
-          <img src="/images/hero-driver.jpg" alt="Learner driver with hands on the steering wheel at dusk" width={1400} height={934} fetchPriority="high" className="aspect-[4/3.4] w-full rounded-3xl object-cover shadow-lift" />
-          <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white p-3.5 pr-5 text-navy shadow-lift sm:-left-6">
-            <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand"><Tags size={22} /></span>
-            <div><p className="text-xs font-semibold uppercase tracking-wide text-muted">Lessons for</p><p className="font-display font-bold">All experience levels</p></div>
-          </div>
-          <div className="absolute -top-4 right-4 hidden items-center gap-2 rounded-2xl bg-lime px-4 py-3 text-sm font-bold text-navy shadow-lift sm:flex"><Star size={16} fill="currentColor" />Test-focused coaching</div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
 export default function Home() {
   const trust = siteConfig.trust
   const featured = courses.slice(0, 6)
@@ -100,15 +69,15 @@ export default function Home() {
         </div>
       </section>
 
+      <Marquee items={['Your Journey', 'Your Confidence', 'Your Licence', 'Learn to Drive', 'Build Confidence', 'Get on the Road']} />
+
       {/* E. About */}
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal className="relative">
-            <img src="/images/suv-road.jpg" alt="A family-sized car parked on a quiet road" loading="lazy" width={1400} height={933} className="aspect-[4/3.3] w-full rounded-3xl object-cover shadow-card" />
-          </Reveal>
+          <ImageReveal src="/images/suv-road.jpg" alt="A family-sized car parked on a quiet road" className="aspect-[4/3.3] rounded-3xl shadow-card" />
           <Reveal delay={0.1}>
             <span className="eyebrow">About HOP</span>
-            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">More Than Driving Lessons. Building Confident Drivers.</h2>
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl"><SplitText text="More Than Driving Lessons. Building Confident Drivers." highlight="Building Confident Drivers." highlightClass="text-brand" /></h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">HOP Driving School helps learners of every background become safe, confident and independent drivers — with lessons shaped around how you learn best.</p>
             <ul className="mt-6 space-y-3">
               {['A commitment to safe driving', 'Professional, patient instruction', 'Lessons shaped around individual learning needs', 'Building real confidence, not just test technique', 'Preparing you for real-world driving'].map((t) => (
@@ -158,16 +127,17 @@ export default function Home() {
           <SectionHeading light eyebrow="How it works" title="Three simple steps to get started" />
           <ol className="grid gap-5 md:grid-cols-3">
             {steps.map((s, i) => (
-              <Reveal key={s.n} delay={i * 0.08}>
-                <li className="h-full rounded-2xl border border-white/10 bg-white/5 p-7">
-                  <span className="font-display text-5xl font-extrabold text-lime/90">{s.n}</span>
+              <Reveal key={s.n} delay={i * 0.12}>
+                <li className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <motion.span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left bg-brand" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 + i * 0.3, ease: 'easeOut' }} />
+                  <span className="font-display text-5xl font-extrabold text-sky">{s.n}</span>
                   <h3 className="mt-4 text-xl font-bold !text-white">{s.t}</h3>
                   <p className="mt-2 text-white/70">{s.d}</p>
                 </li>
               </Reveal>
             ))}
           </ol>
-          <div className="mt-10"><Button to="/contact#booking" size="lg" variant="lime">Start Learning Today</Button></div>
+          <div className="mt-10"><Button to="/contact#booking" size="lg" variant="white">Start Learning Today</Button></div>
         </div>
       </section>
 
@@ -207,7 +177,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-navy/85 to-navy/10" />
             <div className="absolute bottom-0 p-7 text-white">
               <h2 className="text-2xl font-extrabold !text-white sm:text-3xl">Driving lesson gallery</h2>
-              <Link to="/gallery" className="mt-3 inline-flex items-center gap-2 font-bold text-lime hover:underline">View gallery <ArrowRight size={16} /></Link>
+              <Link to="/gallery" className="mt-3 inline-flex items-center gap-2 font-bold text-sky hover:underline">View gallery <ArrowRight size={16} /></Link>
             </div>
           </Reveal>
         </div>

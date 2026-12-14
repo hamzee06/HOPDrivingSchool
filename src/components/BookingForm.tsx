@@ -101,7 +101,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
   if (status === 'success') {
     return (
       <div role="status" className="card p-8 text-center">
-        <CheckCircle2 className="mx-auto text-emerald-600" size={48} />
+        <CheckCircle2 className="mx-auto text-brand" size={48} />
         <h3 className="mt-4 text-2xl font-bold">Thanks — your request has been sent</h3>
         <p className="mt-2 text-muted">We will get back to you to confirm availability. Your lesson is not booked until we confirm it with you.</p>
         <Button variant="outline" className="mt-6" onClick={() => setStatus('idle')}>Send another request</Button>
@@ -172,7 +172,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
         </div>
       )}
       {status === 'unconfigured' && (
-        <div role="alert" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div role="alert" className="mt-5 rounded-xl border border-brand/30 bg-brand-50 p-4 text-sm text-navy">
           <p className="flex gap-2 font-bold"><AlertTriangle size={18} className="shrink-0" /> Your request has NOT been sent.</p>
           <p className="mt-1">Online form delivery isn’t connected on this site yet. You can send the same details using one of these options instead:</p>
           <div className="mt-3 flex flex-wrap gap-2">

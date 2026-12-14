@@ -32,7 +32,7 @@ export default function CourseDetails() {
       <div className="container-x section grid gap-10 lg:grid-cols-[1fr_340px]">
         <div className="space-y-12">
           {!c.offered && (
-            <div className="flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="flex gap-3 rounded-xl border border-brand/30 bg-brand-50 p-4 text-sm text-navy">
               <Info className="mt-0.5 shrink-0" size={18} />
               <p><strong>Draft content.</strong> HOP has not yet confirmed this service. Details, pricing and availability will be updated once confirmed — send an enquiry to ask what is currently offered.</p>
             </div>

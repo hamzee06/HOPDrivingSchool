@@ -26,7 +26,7 @@ export default function BlogDetails() {
       <article>
         <header className="bg-navy text-white">
           <div className="container-x max-w-4xl py-14 sm:py-20">
-            <Link to="/blog" className="text-sm font-semibold text-lime hover:underline">← Back to blog</Link>
+            <Link to="/blog" className="text-sm font-semibold text-sky hover:underline">← Back to blog</Link>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-white/70">
               <span className="rounded-full bg-white/10 px-3 py-1 font-semibold text-white">{p.category}</span>
               <time dateTime={p.date}>{fmtDate(p.date)}</time>

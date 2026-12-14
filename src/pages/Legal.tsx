@@ -10,7 +10,7 @@ function LegalShell({ title, path, desc, children }: { title: string; path: stri
       <PageHero title={title} crumbs={[{ label: 'Home', to: '/' }, { label: title }]} />
       <section className="section">
         <div className="container-x max-w-3xl">
-          <p className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><strong>Draft template.</strong> This text is a starting point and must be reviewed and completed by HOP (and ideally a legal adviser) before launch. Items in [square brackets] need confirming.</p>
+          <p className="mb-8 rounded-xl border border-brand/30 bg-brand-50 p-4 text-sm text-navy"><strong>Draft template.</strong> This text is a starting point and must be reviewed and completed by HOP (and ideally a legal adviser) before launch. Items in [square brackets] need confirming.</p>
           <div className="space-y-4 leading-relaxed text-ink [&_h2]:!mt-9 [&_h2]:text-2xl [&_h2]:font-extrabold [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6">{children}</div>
         </div>
       </section>

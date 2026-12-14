@@ -71,7 +71,7 @@ export function FastTrack() {
       <div className="space-y-4 text-lg leading-relaxed text-muted">
         <p>Only the official DVSA service on GOV.UK issues real test bookings. Cancelled slots appear there as other candidates change their dates, so checking regularly can help you find an earlier test.</p>
         <p>You can also consider test centres within a reasonable distance of where you learn — your instructor can advise which centres suit your routes.</p>
-        <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-base text-amber-900"><strong>Be careful:</strong> some third-party websites resell test slots at inflated prices. Always book through GOV.UK.</p>
+        <p className="rounded-xl border border-brand/30 bg-brand-50 p-4 text-base text-navy"><strong>Be careful:</strong> some third-party websites resell test slots at inflated prices. Always book through GOV.UK.</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2"><Ext href="https://www.gov.uk/book-driving-test">Book or change your practical test</Ext><Ext href="https://www.gov.uk/driving-test">Driving test on GOV.UK</Ext></div>
       <p className="text-muted">HOP does not currently publish live test dates here. Our <Link to="/courses/intensive-driving-courses" className="font-semibold text-brand underline">intensive courses</Link> can be timed around a test date once you have one.</p>

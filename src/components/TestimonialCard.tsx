@@ -5,7 +5,7 @@ export default function TestimonialCard({ t }: { t: Testimonial }) {
   return (
     <figure className="card flex h-full flex-col p-6">
       <div className="flex items-center justify-between">
-        <div className="flex gap-0.5 text-amber-500" role="img" aria-label={`${t.rating} out of 5 stars`}>
+        <div className="flex gap-0.5 text-brand" role="img" aria-label={`${t.rating} out of 5 stars`}>
           {Array.from({ length: 5 }, (_, i) => <Star key={i} size={18} fill={i < t.rating ? 'currentColor' : 'none'} />)}
         </div>
         {t.sample && <span className="rounded-full bg-mist px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wide text-muted">Sample</span>}
