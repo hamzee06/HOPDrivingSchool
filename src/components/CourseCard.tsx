@@ -12,6 +12,7 @@ export default function CourseCard({ course }: { course: Course }) {
         <img src={course.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: course.imagePos }} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/70 to-navy/0" />
         <span className="absolute bottom-3 left-3 grid size-10 place-items-center rounded-xl bg-white text-navy shadow-card"><Icon size={20} /></span>
+        {course.price && <span className="absolute bottom-3 right-3 rounded-lg bg-navy px-3 py-1.5 font-display text-lg font-extrabold text-brand shadow-card">{course.price}</span>}
         {!course.offered && <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wide text-navy">Details TBC</span>}
       </Link>
       <div className="flex flex-1 flex-col p-5">

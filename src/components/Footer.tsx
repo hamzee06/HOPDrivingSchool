@@ -51,7 +51,7 @@ export default function Footer() {
             {!hasPhone() && !hasEmail() && <li>Use our <Link to="/contact#booking" className="underline hover:text-white">enquiry form</Link> to get in touch.</li>}
           </ul>
           <h2 className={`${h} mt-7`}>Areas</h2>
-          <ul className="space-y-2">
+          <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
             {areas.length ? areas.map((a) => <li key={a.slug}><Link to={`/areas-covered/${a.slug}`} className={l}>{a.name}</Link></li>) : <li><Link to="/areas-covered" className={l}>See areas we cover</Link></li>}
           </ul>
         </StaggerItem>

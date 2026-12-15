@@ -96,18 +96,23 @@ export const siteConfig = {
 
   /** Cities / towns served. Add `confirmed: true` per location in src/data/locations.ts. */
 
-  /** Per-course confirmation, pricing and duration. Keys are course slugs from src/data/courses.ts. */
+  /**
+   * Per-course confirmation, pricing and duration. Keys are course slugs from src/data/courses.ts.
+   * Prices and durations below were supplied by the site owner; HOP should confirm them before launch.
+   */
   courses: {
-    'automatic-driving-lessons': { offered: false, price: '', duration: '' },
+    'automatic-driving-lessons-weekday': { offered: true, price: '£80', duration: '2 hr' },
+    'automatic-driving-lessons-evening': { offered: true, price: '£84', duration: '2 hr' },
+    'automatic-driving-lessons-weekend': { offered: true, price: '£84', duration: '2 hr' },
+    'driving-test-car-hire': { offered: true, price: '£150', duration: '1 hr' },
+    'block-booking-weekday': { offered: true, price: '£390', duration: '10 hr' },
+    'block-booking-weekend': { offered: true, price: '£410', duration: '10 hr' },
+    'block-booking-evening': { offered: true, price: '£410', duration: '10 hr' },
+    'intensive-driving-courses': { offered: true, price: '£45/hr', duration: '25 hr' },
+    'pass-plus': { offered: true, price: '£350', duration: '6 hr' },
+    // Not yet confirmed by HOP: shown as "Details TBC" with no price.
     'manual-driving-lessons': { offered: false, price: '', duration: '' },
-    'weekday-driving-lessons': { offered: false, price: '', duration: '' },
-    'evening-driving-lessons': { offered: false, price: '', duration: '' },
-    'weekend-driving-lessons': { offered: false, price: '', duration: '' },
-    'block-booking': { offered: false, price: '', duration: '' },
-    'intensive-driving-courses': { offered: false, price: '', duration: '' },
     'practical-test-preparation': { offered: false, price: '', duration: '' },
-    'driving-test-car-hire': { offered: false, price: '', duration: '' },
-    'pass-plus': { offered: false, price: '', duration: '' },
   } as Record<string, CourseSetting>,
 }
 

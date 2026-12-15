@@ -20,13 +20,13 @@ export function AreasCovered() {
           {locations.some((l) => !l.confirmed) && (
             <div className="mb-8 flex gap-3 rounded-xl border border-line bg-brand-50 p-4 text-sm text-navy"><Info size={18} className="mt-0.5 shrink-0" /><p><strong>Placeholder locations.</strong> Edit <code>src/data/locations.ts</code> with the real service areas and set <code>confirmed: true</code>.</p></div>
           )}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {locations.map((l, i) => (
               <Reveal key={l.slug} delay={(i % 3) * 0.07}>
                 <Link to={`/areas-covered/${l.slug}`} className="card group flex h-full flex-col p-6 transition hover:-translate-y-1 hover:shadow-lift">
                   <span className="grid size-12 place-items-center rounded-xl bg-navy text-brand"><MapPin size={24} /></span>
                   <h2 className="mt-4 text-xl font-bold group-hover:underline underline-offset-4">{l.name}</h2>
-                  <p className="mt-1 text-sm font-semibold text-muted">{l.confirmed ? l.postcodes : 'Coverage to be confirmed'}</p>
+                  <p className="mt-1 text-sm font-semibold text-muted">{l.confirmed ? l.area : 'Coverage to be confirmed'}</p>
                   <p className="mt-3 flex-1 text-muted">{l.blurb}</p>
                   <span className="mt-4 inline-flex items-center gap-1 font-bold text-navy">View area <ArrowRight size={16} /></span>
                 </Link>
@@ -46,8 +46,8 @@ export function LocationPage() {
   if (!l) return <NotFound />
   return (
     <>
-      <Seo title={`Driving Lessons in ${l.name}`} description={`Driving lessons and test preparation in ${l.name} with HOP Driving School.`} path={`/areas-covered/${l.slug}`} noindex={!l.confirmed} />
-      <PageHero eyebrow="Area" title={`Driving lessons in ${l.name}`} text={l.blurb} crumbs={[{ label: 'Home', to: '/' }, { label: 'Areas Covered', to: '/areas-covered' }, { label: l.name }]}>
+      <Seo title={`Driving Lessons in ${l.name} (${l.area})`} description={`Driving lessons and test preparation in ${l.name} (${l.area}) with HOP Driving School. Request a lesson today.`} path={`/areas-covered/${l.slug}`} noindex={!l.confirmed} />
+      <PageHero eyebrow="Area" title={`Driving lessons in ${l.name}, ${l.area}`} text={l.blurb} crumbs={[{ label: 'Home', to: '/' }, { label: 'Areas Covered', to: '/areas-covered' }, { label: l.name }]}>
         <Button to="/contact#booking" size="lg">Request a lesson</Button>
       </PageHero>
       <section className="section">

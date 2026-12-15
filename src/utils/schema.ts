@@ -28,7 +28,7 @@ export function localBusinessSchema() {
   }
   const sameAs = Object.values(social).filter(Boolean)
   if (sameAs.length) obj.sameAs = sameAs
-  const areas = locations.filter((l) => l.confirmed).map((l) => ({ '@type': 'Place', name: l.name }))
+  const areas = locations.filter((l) => l.confirmed).map((l) => ({ '@type': 'Place', name: `${l.name} ${l.area}` }))
   if (areas.length) obj.areaServed = areas
   if (openingHours.hours.length) {
     obj.openingHours = openingHours.hours.map((h) => `${h.days} ${h.time}`)

@@ -12,7 +12,7 @@ import { Stagger, StaggerItem } from '../components/Stagger'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { SectionHeading } from '../components/Section'
-import CourseCard from '../components/CourseCard'
+import FeaturedCourseCard from '../components/FeaturedCourseCard'
 import TestimonialCard from '../components/TestimonialCard'
 import InstructorCard from '../components/InstructorCard'
 import BlogCard from '../components/BlogCard'
@@ -44,7 +44,7 @@ const steps = [
 
 export default function Home() {
   const trust = siteConfig.trust
-  const featured = courses.slice(0, 6)
+  const featured = courses.filter((c) => c.popular).slice(0, 2)
   const areas = locations
   return (
     <>
@@ -73,7 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee items={['Your Journey', 'Your Confidence', 'Your Licence', 'Learn to Drive', 'Build Confidence', 'Get on the Road']} />
+      <Marquee items={locations.map((l) => l.name)} />
 
       {/* Statement */}
       <section className="section" aria-label="Our approach">
@@ -101,16 +101,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* F. Courses */}
+      {/* F. Popular courses */}
       <section className="section bg-mist" aria-labelledby="courses-h">
         <div className="container-x">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Our Driving Courses" title="Find the right lessons for you" text="Prices, durations and availability are confirmed with HOP — figures shown here are updated from our central configuration." />
-            <Button to="/courses" variant="outline" className="mb-10">View all courses</Button>
+            <SectionHeading eyebrow="Our Driving Courses" title="Our Popular Driving Courses" text="Two of our most popular ways to learn. Prefer something different? See every course and rate." />
+            <Button to="/courses" variant="outline" className="mb-10">View all courses <ArrowRight size={16} /></Button>
           </div>
-          <h2 id="courses-h" className="sr-only">Driving courses</h2>
-          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((c) => <StaggerItem key={c.slug}><CourseCard course={c} /></StaggerItem>)}
+          <h2 id="courses-h" className="sr-only">Popular driving courses</h2>
+          <Stagger className="grid gap-6 lg:grid-cols-2">
+            {featured.map((c) => <StaggerItem key={c.slug}><FeaturedCourseCard course={c} /></StaggerItem>)}
           </Stagger>
         </div>
       </section>
@@ -203,19 +203,20 @@ export default function Home() {
       <section className="section bg-mist">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Areas we cover" title="Learn close to home" text="Service areas are edited in one place. Coverage shown as 'to be confirmed' is not yet a promise of service." />
-            <Button to="/areas-covered" variant="outline" className="mb-10">All areas</Button>
+            <SectionHeading eyebrow="Areas we cover" title="Learn close to home" text="We teach across these South London postcode districts. Not sure if we cover you? Just ask." />
+            <Button to="/areas-covered" variant="outline" className="mb-10">All areas <ArrowRight size={16} /></Button>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {areas.map((a, i) => (
-              <Reveal key={a.slug} delay={i * 0.05}>
-                <Link to={`/areas-covered/${a.slug}`} className="card group flex h-full items-start gap-4 p-5 transition hover:-translate-y-1 hover:shadow-lift">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-brand"><MapPin size={22} /></span>
-                  <div><h3 className="font-bold group-hover:underline underline-offset-4">{a.name}</h3><p className="mt-1 text-sm text-muted">{a.confirmed ? a.postcodes : 'Coverage to be confirmed'}</p></div>
+          <Stagger gap={0.04} className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {areas.map((a) => (
+              <StaggerItem key={a.slug}>
+                <Link to={`/areas-covered/${a.slug}`} className="group flex h-full flex-col items-center rounded-2xl border border-line bg-white p-4 text-center transition duration-300 hover:-translate-y-1 hover:border-navy hover:bg-brand hover:shadow-lift">
+                  <MapPin size={18} className="text-muted transition group-hover:text-navy" />
+                  <span className="mt-1.5 font-display text-2xl font-extrabold text-navy">{a.name}</span>
+                  <span className="text-xs font-semibold text-muted group-hover:text-navy">{a.area}</span>
                 </Link>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
