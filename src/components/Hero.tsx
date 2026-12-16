@@ -19,7 +19,7 @@ export default function Hero() {
           {...(reduce ? {} : { initial: { opacity: 0, scale: 0.97 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } })}
           className="on-dark relative flex min-h-[620px] items-end overflow-hidden rounded-[28px] bg-navy text-white sm:min-h-[680px]"
         >
-          <ParallaxImage eager src="/images/hero-driver.jpg" alt="Learner driver with hands on the steering wheel at dusk" amount={7} className="absolute inset-0" pos="50% 40%" />
+          <ParallaxImage eager src="/images/DrivingSchool2.jpg" alt="View from inside a car during a driving lesson, with the road ahead and a route notebook" amount={7} className="absolute inset-0" pos="50% 62%" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" aria-hidden="true" />
 

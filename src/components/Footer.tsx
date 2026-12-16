@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { Facebook, Instagram, Youtube } from './BrandIcons'
 import Logo from './Logo'
 import { Stagger, StaggerItem } from './Stagger'
@@ -8,6 +8,15 @@ import { courses } from '../data/courses'
 import { locations } from '../data/locations'
 
 const nav = [['/', 'Home'], ['/about', 'About Us'], ['/courses', 'Lessons & Courses'], ['/areas-covered', 'Areas Covered'], ['/instructors', 'Instructors'], ['/success-stories', 'Success Stories'], ['/gallery', 'Gallery'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/contact', 'Contact']]
+/** Official GOV.UK resources for learner drivers (all verified to resolve). */
+const helpful = [
+  ['https://www.gov.uk/book-theory-test', 'Book your theory test'],
+  ['https://www.gov.uk/book-driving-test', 'Book your practical test'],
+  ['https://www.gov.uk/guidance/the-highway-code/traffic-signs', 'Traffic signs'],
+  ['https://www.gov.uk/apply-first-provisional-driving-licence', 'Apply for a provisional licence'],
+  ['https://www.gov.uk/guidance/the-highway-code', 'The Highway Code'],
+  ['https://www.gov.uk/driving-test/what-to-take', 'What to take to your test'],
+]
 const h = 'mb-4 font-display text-sm font-bold uppercase tracking-wider text-white'
 const l = 'text-sm text-white/70 transition hover:text-white'
 
@@ -22,7 +31,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-white">
-      <Stagger className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
+      <Stagger className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-6">
         <StaggerItem className="lg:col-span-2">
           <Link to="/"><Logo light /></Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{siteConfig.description} {siteConfig.tagline}</p>
@@ -41,6 +50,15 @@ export default function Footer() {
         <StaggerItem>
           <h2 className={h}>Courses</h2>
           <ul className="space-y-2.5">{courses.slice(0, 7).map((c) => <li key={c.slug}><Link to={`/courses/${c.slug}`} className={l}>{c.title}</Link></li>)}</ul>
+        </StaggerItem>
+        <StaggerItem>
+          <h2 className={h}>Helpful links</h2>
+          <ul className="space-y-2.5">
+            {helpful.map(([href, t]) => (
+              <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className={l}>{t}<ExternalLink size={12} className="-mt-0.5 ml-1.5 inline opacity-60" aria-label="(opens GOV.UK in a new tab)" /></a></li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-white/45">Official GOV.UK pages</p>
         </StaggerItem>
         <StaggerItem>
           <h2 className={h}>Get in touch</h2>

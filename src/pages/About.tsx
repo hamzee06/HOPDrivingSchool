@@ -21,7 +21,7 @@ export default function About() {
       <PageHero eyebrow="About us" title="More Than Driving Lessons. Building Confident Drivers." text="HOP Driving School exists to help learners become safe, independent and confident on the road." crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <ParallaxImage src="/images/hero-driver.jpg" alt="Learner driver at the wheel" className="aspect-[4/3.2] rounded-3xl shadow-card" />
+          <ParallaxImage src="/images/DrivingSchool1.jpg" alt="Instructor and learner during a driving lesson, with the instructor taking notes" pos="50% 45%" className="aspect-[4/4.4] rounded-3xl shadow-card" />
           <Reveal delay={0.08}>
             <h2 className="text-3xl font-extrabold">Our story</h2>
             <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">

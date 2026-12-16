@@ -28,7 +28,7 @@ export const posts: Post[] = [
     date: '2026-11-03',
     readMins: 4,
     excerpt: 'Provisional licence, comfortable shoes and a calm mindset: everything to sort before you sit behind the wheel.',
-    image: '/images/hero-driver.jpg', imagePos: '40% 50%',
+    image: '/images/DrivingSchool1.jpg', imagePos: '50% 42%',
     body: [
       { type: 'p', text: 'Your first lesson is about getting comfortable, not being perfect. A little preparation helps you make the most of it.' },
       { type: 'h2', text: 'Bring the essentials' },
@@ -47,7 +47,7 @@ export const posts: Post[] = [
     date: '2026-10-20',
     readMins: 5,
     excerpt: 'Learn from the mistakes that most often cost learners marks, and how to avoid them on test day.',
-    image: '/images/suv-road.jpg', imagePos: '50% 50%',
+    image: '/images/DrivingSchool2.jpg', imagePos: '50% 64%',
     body: [
       { type: 'p', text: 'Most test faults are habits that can be practised away. These are areas examiners commonly look at closely.' },
       { type: 'ul', items: ['Not checking mirrors before signalling, moving off or changing speed', 'Poor observation at junctions, especially when emerging', 'Hesitating unnecessarily or making progress too slowly', 'Incorrect positioning on the road or at roundabouts', 'Mistakes with speed: too fast for conditions, or too cautious', 'Failing to use signals clearly and at the right time', 'Poor control while reversing or parking', 'Misjudging space when passing parked cars', 'Not following road signs and markings', 'Letting nerves take over instead of focusing on the next task'] },
@@ -62,7 +62,7 @@ export const posts: Post[] = [
     date: '2026-10-05',
     readMins: 4,
     excerpt: 'Practical ways to settle your nerves, from breathing techniques to a smarter lesson routine.',
-    image: '/images/city-dusk.jpg', imagePos: '50% 50%',
+    image: '/images/DrivingSchool3-cropped.jpg', imagePos: '50% 50%',
     body: [
       { type: 'p', text: 'Nerves are normal. The goal is to turn them into focus.' },
       { type: 'h2', text: 'Practise in small steps' },
@@ -80,7 +80,7 @@ export const posts: Post[] = [
     date: '2026-09-18',
     readMins: 4,
     excerpt: 'Which one should you learn in? Compare the pros, cons and what each licence lets you drive.',
-    image: '/images/suv-road.jpg', imagePos: '70% 50%',
+    image: '/images/DrivingSchool2.jpg', imagePos: '50% 64%',
     body: [
       { type: 'h2', text: 'Automatic' },
       { type: 'p', text: 'No clutch or gear lever to manage, so you can focus on observation and road positioning. A test pass in an automatic gives you an automatic-only licence in Great Britain.' },
@@ -98,7 +98,7 @@ export const posts: Post[] = [
     date: '2026-09-02',
     readMins: 5,
     excerpt: 'From the eyesight check to independent driving: a clear walkthrough of the car practical test.',
-    image: '/images/hero-driver.jpg', imagePos: '70% 40%',
+    image: '/images/DrivingSchool1.jpg', imagePos: '50% 42%',
     body: [
       { type: 'p', text: 'The car practical test is designed to see whether you can drive safely and independently. Here is the usual order of events.' },
       { type: 'h2', text: '1. Eyesight check and vehicle questions' },

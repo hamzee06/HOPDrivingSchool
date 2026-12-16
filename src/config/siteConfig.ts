@@ -29,7 +29,7 @@ export const siteConfig = {
   /** Staged launch preview: keeps the site out of search engines. Set to false when the full site goes live. */
   launch: { preview: true },
   logo: '/favicon.svg',
-  ogImage: '/images/hero-driver.jpg',
+  ogImage: '/images/DrivingSchool2.jpg',
 
   /** Slim bar above the navbar. Set `enabled: false` to hide. */
   announcement: {

@@ -5,18 +5,18 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
-  /* Theme: Ink black / Signal yellow / White (+ neutral greys) */
+  /* Theme: Ink black / Taxi yellow #FCC418 / White (+ neutral greys) */
   --color-navy: #0b0b0b;
   --color-navy-800: #151515;
   --color-navy-700: #242424;
-  --color-brand: #f9ec31;
-  --color-brand-600: #e6d914;
+  --color-brand: #fcc418;
+  --color-brand-600: #e5ae00;
   --color-brand-50: #f1f1f1;
   --color-mist: #f4f4f4;
   --color-line: #e5e5e5;
   --color-ink: #1a1a1a;
   --color-muted: #5c5c5c;
-  --color-sky: #f9ec31;
+  --color-sky: #fcc418;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.14);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 22px 44px -18px rgb(0 0 0 / 0.3);
 }
@@ -53,7 +53,7 @@
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes drift { from { transform: translate3d(-4%, -3%, 0) scale(1); } to { transform: translate3d(5%, 6%, 0) scale(1.15); } }
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
-@keyframes ring { 0% { box-shadow: 0 0 0 0 rgb(249 236 49 / .6); } 100% { box-shadow: 0 0 0 18px rgb(249 236 49 / 0); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgb(252 196 24 / .6); } 100% { box-shadow: 0 0 0 18px rgb(252 196 24 / 0); } }
 @keyframes road { to { background-position: -72px 0; } }
 
 .btn-shine { position: relative; overflow: hidden; isolation: isolate; }

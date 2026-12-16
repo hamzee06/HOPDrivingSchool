@@ -29,7 +29,9 @@ export interface Course {
 
 type Base = Omit<Course, 'offered' | 'price' | 'duration'>
 
-const IMG = { wheel: '/images/hero-driver.jpg', road: '/images/suv-road.jpg', city: '/images/city-dusk.jpg' }
+const IMG = { wheel: '/images/DrivingSchool1.jpg', road: '/images/DrivingSchool2.jpg', city: '/images/DrivingSchool3-cropped.jpg' }
+/** Crop focus per photo (the supplied photos are portrait, so only the vertical position matters). */
+const POS: Record<string, string> = { [IMG.wheel]: '50% 42%', [IMG.road]: '50% 64%', [IMG.city]: '50% 50%' }
 
 const base: Base[] = [
   {
@@ -226,7 +228,7 @@ const base: Base[] = [
 
 export const courses: Course[] = base.map((c) => {
   const s = siteConfig.courses[c.slug] ?? { offered: false, price: '', duration: '' }
-  return { ...c, offered: s.offered, price: s.price, duration: s.duration }
+  return { ...c, imagePos: POS[c.image] ?? c.imagePos, offered: s.offered, price: s.price, duration: s.duration }
 })
 
 export const getCourse = (slug?: string) => courses.find((c) => c.slug === slug)

@@ -86,7 +86,7 @@ export default function Home() {
       {/* E. About */}
       <section className="pb-16 sm:pb-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <ParallaxImage src="/images/suv-road.jpg" alt="A family-sized car parked on a quiet road" className="aspect-[4/3.3] rounded-3xl shadow-card" />
+          <ParallaxImage src="/images/DrivingSchool1.jpg" alt="Instructor and learner during a driving lesson, with the instructor taking notes" pos="50% 45%" className="aspect-[4/4.3] rounded-3xl shadow-card" />
           <Reveal delay={0.1}>
             <span className="eyebrow">About HOP</span>
             <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl"><SplitText text="More Than Driving Lessons. Building Confident Drivers." highlight="Building Confident Drivers." highlightClass="mark-yellow" /></h2>
@@ -110,25 +110,31 @@ export default function Home() {
           </div>
           <h2 id="courses-h" className="sr-only">Popular driving courses</h2>
           <Stagger className="grid gap-6 lg:grid-cols-2">
-            {featured.map((c) => <StaggerItem key={c.slug}><FeaturedCourseCard course={c} /></StaggerItem>)}
+            {featured.map((c, i) => <StaggerItem key={c.slug}><FeaturedCourseCard course={c} tone={i === 0 ? 'yellow' : 'grey'} /></StaggerItem>)}
           </Stagger>
         </div>
       </section>
 
       {/* G. Why */}
-      <section className="section">
-        <div className="container-x">
+      <section className="relative bg-brand" aria-labelledby="why-h">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 top-0 block h-12 w-full text-white sm:h-20"><path fill="currentColor" d="M0 0h1440v36c-180 54-360 54-540 18S540 0 360 18 90 78 0 36z" /></svg>
+        <div className="container-x relative pb-16 pt-24 sm:pb-20 sm:pt-32">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Why HOP" title="Why Learners Choose HOP Driving School" />
-            <Button to="/contact#booking" className="mb-10">Request a Lesson <ArrowRight size={16} /></Button>
+            <Reveal className="mb-10 max-w-2xl">
+              <span className="eyebrow">Why HOP</span>
+              <h2 id="why-h" className="text-3xl font-extrabold leading-tight sm:text-4xl"><SplitText text="Why Learners Choose HOP Driving School" /></h2>
+            </Reveal>
+            <Button to="/contact#booking" variant="dark" className="mb-10">Request a Lesson <ArrowRight size={16} /></Button>
           </div>
-          <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {why.map(({ Icon, t, d }) => (
               <StaggerItem key={t}>
-                <div className="group h-full rounded-2xl bg-mist p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lift hover:ring-1 hover:ring-navy/10">
-                  <span className="grid size-12 place-items-center rounded-xl bg-navy text-brand transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-110 group-hover:bg-brand group-hover:text-navy"><Icon size={24} /></span>
-                  <h3 className="mt-5 text-lg font-bold">{t}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{d}</p>
+                <div className="group flex items-start gap-4">
+                  <span className="grid size-16 shrink-0 place-items-center rounded-full bg-white text-navy shadow-card transition duration-300 group-hover:scale-110 group-hover:bg-navy group-hover:text-brand"><Icon size={28} /></span>
+                  <div>
+                    <h3 className="text-lg font-extrabold">{t}</h3>
+                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-navy/80">{d}</p>
+                  </div>
                 </div>
               </StaggerItem>
             ))}
@@ -189,7 +195,7 @@ export default function Home() {
             <Button to="/success-stories" variant="outline" className="mt-6 self-start">See success stories</Button>
           </Reveal>
           <Reveal delay={0.08} className="group relative overflow-hidden rounded-2xl">
-            <img src="/images/city-dusk.jpg" alt="City traffic at dusk" loading="lazy" className="h-full min-h-60 w-full object-cover transition duration-500 group-hover:scale-105" />
+            <img src="/images/DrivingSchool3-cropped.jpg" alt="Car driving through a cone course on a training ground" loading="lazy" className="h-full min-h-60 w-full object-cover transition duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy/85 to-navy/10" />
             <div className="absolute bottom-0 p-7 text-white">
               <h2 className="text-2xl font-extrabold !text-white sm:text-3xl">Driving lesson gallery</h2>

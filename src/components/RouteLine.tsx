@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { animate, svg, utils } from 'animejs'
 
 /** Decorative winding road that draws itself in a loop (Anime.js SVG line drawing). */
-export default function RouteLine({ className = '', color = '#F9EC31' }: { className?: string; color?: string }) {
+export default function RouteLine({ className = '', color = '#FCC418' }: { className?: string; color?: string }) {
   const root = useRef<SVGSVGElement>(null)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !root.current) return
