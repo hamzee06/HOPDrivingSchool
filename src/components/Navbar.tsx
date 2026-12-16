@@ -82,7 +82,7 @@ export default function Navbar() {
 
   return (
     <header className={`sticky top-0 z-40 border-b bg-white transition-shadow ${scrolled ? 'border-line shadow-card' : 'border-transparent'}`}>
-      <div className="container-x flex h-[72px] items-center justify-between gap-4">
+      <div className="container-x flex h-[84px] items-center justify-between gap-4">
         <Link to="/" aria-label="HOP Driving School home"><Logo /></Link>
 
         <nav aria-label="Primary" className="hidden items-center xl:flex">
@@ -124,7 +124,7 @@ export default function Navbar() {
 
       <AnimatePresence>
       {mobile && (
-        <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white xl:hidden">
+        <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full h-[calc(100dvh-84px)] overflow-y-auto border-t border-line bg-white xl:hidden">
           <div className="container-x flex flex-col py-4">
             {[['/', 'Home'], ['/about', 'About Us'], ['/courses', 'Courses'], ['/areas-covered', "Area's Covered"], ['/blog', 'Blog']].map(([to, l]) => (
               <Link key={to} to={to} className="border-b border-line py-3.5 font-display text-base font-bold uppercase tracking-wide text-navy">{l}</Link>

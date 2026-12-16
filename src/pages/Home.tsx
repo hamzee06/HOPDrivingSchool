@@ -45,7 +45,7 @@ export default function Home() {
       <Marquee items={locations.map((l) => l.name)} />
 
       {/* E. About */}
-      <section className="pb-16 sm:pb-20">
+      <section className="py-16 sm:py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <ParallaxImage src="/images/DrivingSchool1.jpg" alt="Instructor and learner during a driving lesson, with the instructor taking notes" pos="50% 45%" className="aspect-[4/4.3] rounded-lg shadow-card" />
           <Reveal delay={0.1}>
