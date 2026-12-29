@@ -1,6 +1,9 @@
 import { siteConfig } from '../config/siteConfig'
 
 export default function Logo({ light = false }: { light?: boolean }) {
+  if (siteConfig.logoImage) {
+    return <img src={siteConfig.logoImage} alt={siteConfig.name} className={`h-14 w-auto ${light ? 'rounded-md bg-white p-1' : ''}`} />
+  }
   return (
     <span className="inline-flex items-center gap-3" aria-label={siteConfig.name}>
       <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true">

@@ -29,6 +29,8 @@ export const siteConfig = {
   /** Staged launch preview: keeps the site out of search engines. Set to false when the full site goes live. */
   launch: { preview: true },
   logo: '/favicon.svg',
+  /** Optional full logo image (e.g. '/images/hop-logo.png'). Empty = built-in H. mark + text. */
+  logoImage: '',
   ogImage: '/images/DrivingSchool2.jpg',
 
   /** Slim bar above the navbar. Set `enabled: false` to hide. */
@@ -43,7 +45,7 @@ export const siteConfig = {
     phone: '', // e.g. '+44 7000 000000' — display format
     whatsapp: '', // digits only with country code, e.g. '447000000000'
     whatsappMessage: "Hi HOP Driving School, I'd like to find out about driving lessons.",
-    email: '', // e.g. 'hello@yourdomain.co.uk'
+    email: 'info@hopdrivingschool.com',
   },
 
   address: {
