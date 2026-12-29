@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import Logo from './Logo'
-import { Facebook, Instagram } from './BrandIcons'
+import Button from './Button'
 import { hasEmail, hasPhone, siteConfig, telHref } from '../config/siteConfig'
 
 const more = [
@@ -81,6 +81,16 @@ export default function Navbar() {
   }, [mobile])
 
   return (
+    <>
+    <div className="bg-black text-white">
+      <div className="container-x flex min-h-9 items-center justify-between gap-4 py-1.5 text-[0.78rem]">
+        <div className="flex flex-wrap gap-x-6 gap-y-1">
+          {hasEmail() && <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-brand">✉ {siteConfig.contact.email}</a>}
+          {hasPhone() ? <a href={telHref()} className="hover:text-brand">☎ {siteConfig.contact.phone}</a> : <span className="text-white/75">☎ Phone Number Coming Soon</span>}
+        </div>
+        {siteConfig.topBarText && <p className="hidden text-white/85 md:block">{siteConfig.topBarText}</p>}
+      </div>
+    </div>
     <header className={`sticky top-0 z-40 border-b bg-white transition-shadow ${scrolled ? 'border-line shadow-card' : 'border-transparent'}`}>
       <div className="container-x flex h-[84px] items-center justify-between gap-4">
         <Link to="/" aria-label="HOP Driving School home"><Logo /></Link>
@@ -88,13 +98,14 @@ export default function Navbar() {
         <nav aria-label="Primary" className="hidden items-center xl:flex">
           <NavLink to="/" end className={linkCls}>Home</NavLink>
           <NavLink to="/about" className={linkCls}>About Us</NavLink>
-          <NavLink to="/courses" className={linkCls}>Courses</NavLink>
-          <NavLink to="/areas-covered" className={linkCls}>Area&apos;s Covered</NavLink>
+          <NavLink to="/courses" className={linkCls}>Courses &amp; Prices</NavLink>
+          <NavLink to="/areas-covered" className={linkCls}>Areas Covered</NavLink>
           <NavLink to="/blog" className={linkCls}>Blog</NavLink>
           <Dropdown label="More" items={more} />
         </nav>
 
         <div className="flex items-center gap-2">
+          <span className="hidden sm:block"><Button to="/contact#booking" size="sm">Book Now</Button></span>
           <button
             className="rounded-lg p-2 text-navy hover:bg-mist xl:hidden"
             aria-label={mobile ? 'Close menu' : 'Open menu'}
@@ -107,26 +118,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      {(hasEmail() || hasPhone() || siteConfig.social.instagram || siteConfig.social.facebook) && (
-        <div className="hidden bg-navy text-white md:block">
-          <div className="container-x flex h-9 items-center justify-between text-[0.8rem]">
-            <div className="flex gap-6">
-              {hasEmail() && <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-brand">{siteConfig.contact.email}</a>}
-              {hasPhone() && <a href={telHref()} className="hover:text-brand">{siteConfig.contact.phone}</a>}
-            </div>
-            <div className="flex gap-3">
-              {siteConfig.social.instagram && <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-brand"><Instagram size={15} /></a>}
-              {siteConfig.social.facebook && <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-brand"><Facebook size={15} /></a>}
-            </div>
-          </div>
-        </div>
-      )}
-
       <AnimatePresence>
       {mobile && (
         <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full h-[calc(100dvh-84px)] overflow-y-auto border-t border-line bg-white xl:hidden">
           <div className="container-x flex flex-col py-4">
-            {[['/', 'Home'], ['/about', 'About Us'], ['/courses', 'Courses'], ['/areas-covered', "Area's Covered"], ['/blog', 'Blog']].map(([to, l]) => (
+            {[['/', 'Home'], ['/about', 'About Us'], ['/courses', 'Courses & Prices'], ['/areas-covered', 'Areas Covered'], ['/blog', 'Blog']].map(([to, l]) => (
               <Link key={to} to={to} className="border-b border-line py-3.5 font-display text-base font-bold uppercase tracking-wide text-navy">{l}</Link>
             ))}
             <div className="border-b border-line">
@@ -144,5 +140,6 @@ export default function Navbar() {
       )}
       </AnimatePresence>
     </header>
+    </>
   )
 }

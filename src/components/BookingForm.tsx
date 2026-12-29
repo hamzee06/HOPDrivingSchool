@@ -18,6 +18,8 @@ const POSTCODE = /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d?[A-Za-z]{0,2}$/
 
 const empty: Values = { fullName: '', email: '', phone: '', course: '', transmission: '', day: '', time: '', experience: '', postcode: '', message: '', consent: false, company: '' }
 
+const QUICK_DEFAULTS = { transmission: 'Not specified', day: 'Not specified', time: 'Not specified', experience: 'Not specified' }
+
 function validate(v: Values): Partial<Record<Field | 'consent', string>> {
   const e: Partial<Record<Field | 'consent', string>> = {}
   if (v.fullName.trim().length < 2) e.fullName = 'Please enter your full name.'
@@ -38,9 +40,9 @@ function summary(v: Values) {
   return `Lesson enquiry\nName: ${v.fullName}\nEmail: ${v.email}\nPhone: ${v.phone}\nCourse: ${v.course}\nGearbox: ${v.transmission}\nDay: ${v.day}\nTime: ${v.time}\nExperience: ${v.experience}\nPostcode/area: ${v.postcode}\nMessage: ${v.message || '-'}`
 }
 
-export default function BookingForm({ compact = false }: { compact?: boolean }) {
+export default function BookingForm({ compact = false, quick = false }: { compact?: boolean; quick?: boolean }) {
   const [params] = useSearchParams()
-  const [v, setV] = useState<Values>(empty)
+  const [v, setV] = useState<Values>(quick ? { ...empty, ...QUICK_DEFAULTS } : empty)
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({})
   const [status, setStatus] = useState<Status>('idle')
   const [serverError, setServerError] = useState('')
@@ -92,7 +94,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
       void _c
       const res = await fetch(siteConfig.booking.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, company, turnstileToken: token }) })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Request failed (${res.status})`)
-      setStatus('success'); setV(empty)
+      setStatus('success'); setV(quick ? { ...empty, ...QUICK_DEFAULTS } : empty)
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Something went wrong.')
       setStatus('error')
@@ -116,8 +118,8 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
   const req = <span className="text-red-600" aria-hidden="true"> *</span>
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card p-5 sm:p-8" aria-label="Lesson enquiry form">
-      <p className="mb-5 text-sm text-muted"><span className="text-red-600">*</span> Required fields</p>
+    <form onSubmit={onSubmit} noValidate className={quick ? '' : 'card p-5 sm:p-8'} aria-label="Lesson enquiry form">
+      {!quick && <p className="mb-5 text-sm text-muted"><span className="text-red-600">*</span> Required fields</p>}
       <div className={`grid gap-5 ${compact ? '' : 'sm:grid-cols-2'}`}>
         <div><label htmlFor="f-fullName" className={lbl}>Full name{req}</label><input {...a('fullName')} className="input" autoComplete="name" value={v.fullName} onChange={(e) => set('fullName', e.target.value)} /><Err k="fullName" /></div>
         <div><label htmlFor="f-email" className={lbl}>Email address{req}</label><input {...a('email')} type="email" className="input" autoComplete="email" value={v.email} onChange={(e) => set('email', e.target.value)} /><Err k="email" /></div>
@@ -131,6 +133,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
             {courses.map((c) => <option key={c.slug}>{c.title}</option>)}
           </select><Err k="course" />
         </div>
+        {!quick && (<>
         <div>
           <label htmlFor="f-transmission" className={lbl}>Automatic or manual{req}</label>
           <select {...a('transmission')} className="input" value={v.transmission} onChange={(e) => set('transmission', e.target.value)}>
@@ -153,6 +156,7 @@ export default function BookingForm({ compact = false }: { compact?: boolean }) 
           <label htmlFor="f-message" className={lbl}>Additional message</label>
           <textarea {...a('message')} rows={4} className="input" value={v.message} onChange={(e) => set('message', e.target.value)} /><Err k="message" />
         </div>
+        </>)}
         {/* Honeypot — hidden from people and assistive tech */}
         <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
           <label>Company<input tabIndex={-1} autoComplete="off" value={v.company} onChange={(e) => set('company', e.target.value)} /></label>

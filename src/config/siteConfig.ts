@@ -35,11 +35,15 @@ export const siteConfig = {
 
   /** Slim bar above the navbar. Set `enabled: false` to hide. */
   announcement: {
-    enabled: true,
+    enabled: false,
     text: 'Start your driving journey with HOP Driving School.',
     linkLabel: 'Request a lesson',
     linkTo: '/contact#booking',
   },
+
+  /** Text shown in the dark top bar (right) and the hero badge. Supplied by the owner. */
+  topBarText: 'DVSA Approved Automatic & Manual Driving Lessons',
+  heroBadge: 'DVSA Approved Driving Instructors',
 
   contact: {
     phone: '', // e.g. '+44 7000 000000' — display format

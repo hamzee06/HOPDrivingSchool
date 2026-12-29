@@ -3,17 +3,13 @@ import { CalendarCheck, Car, CheckCircle2, HeartHandshake, ShieldCheck, UserChec
 import Seo from '../utils/Seo'
 import Hero from '../components/Hero'
 import Marquee from '../components/Marquee'
-import SplitText from '../components/SplitText'
-import ParallaxImage from '../components/ParallaxImage'
 import { Stagger, StaggerItem } from '../components/Stagger'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { SectionHeading } from '../components/Section'
-import FeaturedCourseCard from '../components/FeaturedCourseCard'
 import TestimonialCard from '../components/TestimonialCard'
 import BlogCard from '../components/BlogCard'
 import { siteConfig } from '../config/siteConfig'
-import { courses } from '../data/courses'
 import { testimonials } from '../data/testimonials'
 import { posts } from '../data/blogs'
 import { faqs } from '../data/faqs'
@@ -29,8 +25,17 @@ const why = [
   { Icon: Wallet, t: 'Affordable Packages', d: 'Transparent, configurable pricing with no surprises.' },
 ]
 
+const cfg = siteConfig.courses
+const pr = (slug: string) => cfg[slug]?.price ?? ''
+const priceCards = [
+  { title: 'Automatic & Manual Lessons', price: `From ${pr('automatic-driving-lessons-weekday')}`, unit: '/ 2 hrs', text: 'Structured 2-hour sessions designed for maximum road time and steady skill building.', rows: [['Weekday Rate (2 Hours)', pr('automatic-driving-lessons-weekday')], ['Evening Rate (2 Hours)', pr('automatic-driving-lessons-evening')], ['Weekend Rate (2 Hours)', pr('automatic-driving-lessons-weekend')]], cta: 'Book Standard Lesson', slug: 'automatic-driving-lessons-weekday' },
+  { title: '10 Hours Block Lesson', price: `From ${pr('block-booking-weekday')}`, unit: '/ 10 hrs', text: 'Maximise your learning and save with our discounted 10-hour block packages.', rows: [['Weekday Rate (10 Hours)', pr('block-booking-weekday')], ['Evening Rate (10 Hours)', pr('block-booking-evening')], ['Weekend Rate (10 Hours)', pr('block-booking-weekend')]], cta: 'Book 10-Hour Block', slug: 'block-booking-weekday', popular: true },
+  { title: 'Practical Test Day Package', price: pr('driving-test-car-hire'), unit: '/ test day', text: 'Use our dual-control Mercedes for your practical driving test, including a warm-up lesson beforehand.', rows: [['Pre-Test Warm-Up Lesson', '1 Hour Included'], ['Test Centre Car Hire', 'Included'], ['Drop-off Home Afterwards', 'Included']], cta: 'Book Test Car', slug: 'driving-test-car-hire' },
+  { title: 'Intensive Driving Course', price: '£45', unit: '/ hr (25 hrs)', text: 'Want to pass quickly? Learn in focused daily sessions to reach DVSA test standard in weeks.', rows: [['Course Duration', '25 Hours'], ['Hourly Rate', '£45 / hr'], ['Total Course Fee', '£1,125']], cta: 'Book Intensive Course', slug: 'intensive-driving-courses' },
+  { title: 'Pass Plus Course', price: pr('pass-plus'), unit: '/ 6 hrs', text: 'Post-test training covering motorways, night driving, dual carriageways, and all-weather skills.', rows: [['Course Duration', '6 Hours'], ['Motorway & Night Driving', 'Included'], ['Insurance Discount Eligible', 'Yes']], cta: 'Book Pass Plus', slug: 'pass-plus' },
+]
+
 export default function Home() {
-  const featured = courses.filter((c) => c.popular).slice(0, 2)
   return (
     <>
       <Seo
@@ -46,31 +51,50 @@ export default function Home() {
 
       {/* E. About */}
       <section className="py-16 sm:py-20">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <ParallaxImage src="/images/DrivingSchool1.jpg" alt="Instructor and learner during a driving lesson, with the instructor taking notes" pos="50% 45%" className="aspect-[4/4.3] rounded-lg shadow-card" />
-          <Reveal delay={0.1}>
-            <span className="eyebrow">About HOP</span>
-            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl"><SplitText text="More Than Driving Lessons. Building Confident Drivers." highlight="Building Confident Drivers." highlightClass="mark-yellow" /></h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">HOP Driving School helps learners of every background become safe, confident and independent drivers — with lessons shaped around how you learn best.</p>
-            <ul className="mt-6 space-y-3">
-              {['A commitment to safe driving', 'Professional, patient instruction', 'Lessons shaped around individual learning needs', 'Building real confidence, not just test technique', 'Preparing you for real-world driving'].map((t) => (
-                <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-navy" size={20} /><span>{t}</span></li>
+        <div className="container-x grid items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <span className="eyebrow">About HOP Driving School</span>
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">Modern Cars, Calm Instructors, Proven Passes</h2>
+            <p className="mt-4 leading-relaxed text-muted">At <strong className="text-navy">HOP Driving School</strong>, we make learning to drive enjoyable and stress-free. Whether you are a complete beginner or nervous behind the wheel, our patient instructors tailor every lesson to your pace.</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {['Dual-Control Modern Mercedes', 'Parallel & Bay Parking', 'Full DVSA Mock Tests', 'Show Me, Tell Me Prep', 'Weekday & Weekend Slots', 'Door-to-Door Pickup'].map((t) => (
+                <li key={t} className="flex gap-3 font-medium text-navy"><CheckCircle2 className="mt-0.5 shrink-0 text-brand-600" size={20} /><span>{t}</span></li>
               ))}
             </ul>
-            <Button to="/about" className="mt-8">Read More →</Button>
+            <Button to="/contact#booking" className="mt-8">Start Your Driving Journey</Button>
+          </Reveal>
+          <Reveal delay={0.1} className="overflow-hidden rounded-2xl border-l-4 border-blue bg-mist shadow-card">
+            <img src="/images/DrivingSchool2.jpg" alt="View from inside a car during a driving lesson, with a route notebook" loading="lazy" className="h-64 w-full object-cover" style={{ objectPosition: '50% 62%' }} />
+            <div className="p-6">
+              <h3 className="text-xl font-extrabold">Why Learners Choose HOP</h3>
+              <p className="mt-2 leading-relaxed text-muted">“Our mission is simple: build real-world confidence so you don’t just pass your practical test — you become a safe, independent driver for life.”</p>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* F. Popular courses */}
+      {/* F. Courses & prices */}
       <section className="section bg-mist" aria-labelledby="courses-h">
         <div className="container-x">
-          <SectionHeading center eyebrow="Our Trending Courses" title="Our Popular Driving Courses" />
-          <h2 id="courses-h" className="sr-only">Popular driving courses</h2>
-          <Stagger className="grid gap-6 lg:grid-cols-2">
-            {featured.map((c) => <StaggerItem key={c.slug}><FeaturedCourseCard course={c} /></StaggerItem>)}
+          <SectionHeading center eyebrow="All Courses & Prices" title="Popular Driving Courses in South East London" text="Transparent hourly rates, discounted 10-hour blocks, test-day car hire, intensive courses, and Pass Plus." />
+          <h2 id="courses-h" className="sr-only">Courses and prices</h2>
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {priceCards.map((c, i) => (
+              <StaggerItem key={c.title} className={`lg:col-span-2 ${i >= 3 ? (i === 3 ? 'lg:col-start-2' : '') : ''}`}>
+                <article className={`relative flex h-full flex-col rounded-2xl bg-white p-6 shadow-card ${c.popular ? 'ring-2 ring-brand' : 'border border-line'}`}>
+                  {c.popular && <span className="absolute -top-3 right-5 rounded-full bg-cta px-3 py-1 text-[0.7rem] font-extrabold uppercase text-white">Most Popular</span>}
+                  <h3 className="text-lg font-extrabold">{c.title}</h3>
+                  <p className="mt-3 font-display text-4xl font-extrabold text-blue">{c.price} <span className="text-sm font-semibold text-muted">{c.unit}</span></p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{c.text}</p>
+                  <dl className="mt-4 flex-1 divide-y divide-line border-t border-line text-sm">
+                    {c.rows.map(([k, v]) => <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-ink">{k}</dt><dd className="font-bold text-cta">{v}</dd></div>)}
+                  </dl>
+                  <Button to={`/contact?course=${c.slug}#booking`} className="mt-5 w-full">{c.cta}</Button>
+                </article>
+              </StaggerItem>
+            ))}
           </Stagger>
-          <div className="mt-8 text-center"><Button to="/courses">Explore Services →</Button></div>
+          <div className="mt-8 text-center"><Button to="/courses" variant="outline">See All Courses</Button></div>
         </div>
       </section>
 
