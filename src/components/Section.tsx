@@ -4,10 +4,10 @@ import Reveal from './Reveal'
 import SplitText from './SplitText'
 import RouteLine from './RouteLine'
 
-export function SectionHeading({ eyebrow, title, text, center = false, light = false }: { eyebrow?: string; title: string; text?: string; center?: boolean; light?: boolean }) {
+export function SectionHeading({ eyebrow, title, text, center = false, light = false, blue = false }: { eyebrow?: string; title: string; text?: string; center?: boolean; light?: boolean; blue?: boolean }) {
   return (
-    <Reveal className={`mb-10 max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
-      {eyebrow && <span className={`eyebrow ${light ? '!text-white' : ''}`}>{eyebrow}</span>}
+    <Reveal className={`mb-10 max-w-3xl ${center ? 'mx-auto text-center' : ''}`}>
+      {eyebrow && <span className={`eyebrow ${light ? '!text-white' : ''} ${blue ? '!text-blue' : ''}`}>{eyebrow}</span>}
       <h2 className={`text-3xl font-extrabold leading-tight sm:text-4xl ${light ? '!text-white' : ''}`}><SplitText text={title} stagger={0.045} /></h2>
       {text && <p className={`mt-4 text-lg leading-relaxed ${light ? 'text-white/75' : 'text-muted'}`}>{text}</p>}
     </Reveal>

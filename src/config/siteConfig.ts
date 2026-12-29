@@ -45,6 +45,12 @@ export const siteConfig = {
   topBarText: 'DVSA Approved Automatic & Manual Driving Lessons',
   heroBadge: 'DVSA Approved Driving Instructors',
 
+  /** About-card stats, supplied by the owner. Empty array hides them. Confirm before launch. */
+  aboutStats: [
+    { value: '94%', label: 'First-Time Pass Focus' },
+    { value: '5.0 ★', label: 'Student Satisfaction' },
+  ] as { value: string; label: string }[],
+
   contact: {
     phone: '', // e.g. '+44 7000 000000' — display format
     whatsapp: '', // digits only with country code, e.g. '447000000000'

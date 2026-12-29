@@ -53,7 +53,7 @@ export default function Home() {
       <section className="py-16 sm:py-20">
         <div className="container-x grid items-center gap-10 lg:grid-cols-2">
           <Reveal>
-            <span className="eyebrow">About HOP Driving School</span>
+            <span className="eyebrow !text-blue">About HOP Driving School</span>
             <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">Modern Cars, Calm Instructors, Proven Passes</h2>
             <p className="mt-4 leading-relaxed text-muted">At <strong className="text-navy">HOP Driving School</strong>, we make learning to drive enjoyable and stress-free. Whether you are a complete beginner or nervous behind the wheel, our patient instructors tailor every lesson to your pace.</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -68,28 +68,33 @@ export default function Home() {
             <div className="p-6">
               <h3 className="text-xl font-extrabold">Why Learners Choose HOP</h3>
               <p className="mt-2 leading-relaxed text-muted">“Our mission is simple: build real-world confidence so you don’t just pass your practical test — you become a safe, independent driver for life.”</p>
+              {siteConfig.aboutStats.length > 0 && (
+                <div className="mt-5 grid grid-cols-2 gap-4">
+                  {siteConfig.aboutStats.map((s) => <div key={s.label} className="rounded-xl bg-white p-4 text-center shadow-card"><p className="font-display text-2xl font-extrabold text-blue">{s.value}</p><p className="text-sm text-muted">{s.label}</p></div>)}
+                </div>
+              )}
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* F. Courses & prices */}
-      <section className="section bg-mist" aria-labelledby="courses-h">
+      <section className="section bg-gradient-to-b from-mist to-white" aria-labelledby="courses-h">
         <div className="container-x">
-          <SectionHeading center eyebrow="All Courses & Prices" title="Popular Driving Courses in South East London" text="Transparent hourly rates, discounted 10-hour blocks, test-day car hire, intensive courses, and Pass Plus." />
+          <SectionHeading center eyebrow="All Courses & Prices" blue title="Popular Driving Courses in South East London" text="Transparent hourly rates, discounted 10-hour blocks, test-day car hire, intensive courses, and Pass Plus." />
           <h2 id="courses-h" className="sr-only">Courses and prices</h2>
-          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-            {priceCards.map((c, i) => (
-              <StaggerItem key={c.title} className={`lg:col-span-2 ${i >= 3 ? (i === 3 ? 'lg:col-start-2' : '') : ''}`}>
-                <article className={`relative flex h-full flex-col rounded-2xl bg-white p-6 shadow-card ${c.popular ? 'ring-2 ring-brand' : 'border border-line'}`}>
+          <Stagger className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
+            {priceCards.map((c) => (
+              <StaggerItem key={c.title}>
+                <article className={`relative flex h-full flex-col rounded-2xl bg-white p-5 shadow-card ${c.popular ? 'ring-2 ring-brand' : 'border border-line'}`}>
                   {c.popular && <span className="absolute -top-3 right-5 rounded-full bg-cta px-3 py-1 text-[0.7rem] font-extrabold uppercase text-white">Most Popular</span>}
                   <h3 className="text-lg font-extrabold">{c.title}</h3>
-                  <p className="mt-3 font-display text-4xl font-extrabold text-blue">{c.price} <span className="text-sm font-semibold text-muted">{c.unit}</span></p>
+                  <p className="mt-3 font-display text-3xl font-extrabold text-blue">{c.price} <span className="text-xs font-semibold text-muted">{c.unit}</span></p>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{c.text}</p>
                   <dl className="mt-4 flex-1 divide-y divide-line border-t border-line text-sm">
-                    {c.rows.map(([k, v]) => <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-ink">{k}</dt><dd className="font-bold text-cta">{v}</dd></div>)}
+                    {c.rows.map(([k, v]) => <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-xs text-ink">{k}</dt><dd className="shrink-0 whitespace-nowrap font-bold text-cta">{v}</dd></div>)}
                   </dl>
-                  <Button to={`/contact?course=${c.slug}#booking`} className="mt-5 w-full">{c.cta}</Button>
+                  <Button to={`/contact?course=${c.slug}#booking`} className="mt-5 w-full !rounded-full">{c.cta}</Button>
                 </article>
               </StaggerItem>
             ))}

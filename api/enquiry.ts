@@ -11,7 +11,7 @@ interface Req { method?: string; body?: unknown }
 interface Res { status: (c: number) => Res; json: (b: unknown) => void; setHeader: (k: string, v: string) => void }
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
-const need = ['fullName', 'email', 'phone', 'course', 'transmission', 'day', 'time', 'experience', 'postcode']
+const need = ['fullName', 'email', 'course', 'transmission', 'day', 'time', 'experience', 'postcode']
 
 export default async function handler(req: Req, res: Res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Method not allowed' }) }
@@ -30,7 +30,7 @@ export default async function handler(req: Req, res: Res) {
     if (!((await r.json()) as { success?: boolean }).success) return res.status(400).json({ error: 'Spam check failed' })
   }
 
-  const rows = [['Name', b.fullName], ['Email', b.email], ['Phone', b.phone], ['Course', b.course], ['Gearbox', b.transmission], ['Preferred day', b.day], ['Preferred time', b.time], ['Experience', b.experience], ['Postcode / area', b.postcode], ['Message', b.message || '-']]
+  const rows = [['Name', b.fullName], ['Email', b.email], ['Phone', b.phone || '-'], ['Course', b.course], ['Gearbox', b.transmission], ['Preferred day', b.day], ['Preferred time', b.time], ['Experience', b.experience], ['Postcode / area', b.postcode], ['Message', b.message || '-']]
   const html = `<h2>New lesson enquiry</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${esc(v)}</td></tr>`).join('')}</table>`
 
   const r = await fetch('https://api.resend.com/emails', {

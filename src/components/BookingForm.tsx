@@ -18,13 +18,13 @@ const POSTCODE = /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d?[A-Za-z]{0,2}$/
 
 const empty: Values = { fullName: '', email: '', phone: '', course: '', transmission: '', day: '', time: '', experience: '', postcode: '', message: '', consent: false, company: '' }
 
-const QUICK_DEFAULTS = { transmission: 'Not specified', day: 'Not specified', time: 'Not specified', experience: 'Not specified' }
+const QUICK_DEFAULTS = { phone: 'Not provided', course: courses.find((c) => c.slug === 'automatic-driving-lessons-weekday')?.title ?? '', consent: true, transmission: 'Not specified', day: 'Not specified', time: 'Not specified', experience: 'Not specified' }
 
 function validate(v: Values): Partial<Record<Field | 'consent', string>> {
   const e: Partial<Record<Field | 'consent', string>> = {}
   if (v.fullName.trim().length < 2) e.fullName = 'Please enter your full name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Please enter a valid email address.'
-  if (v.phone.replace(/[^\d]/g, '').length < 10) e.phone = 'Please enter a valid UK phone number.'
+  if (v.phone !== 'Not provided' && v.phone.replace(/[^\d]/g, '').length < 10) e.phone = 'Please enter a valid UK phone number.'
   if (!v.course) e.course = 'Please choose a course.'
   if (!v.transmission) e.transmission = 'Please choose automatic or manual.'
   if (!v.day) e.day = 'Please choose a preferred day.'
@@ -114,23 +114,22 @@ export default function BookingForm({ compact = false, quick = false }: { compac
 
   const Err = ({ k }: { k: Field | 'consent' }) => (errors[k] ? <p id={`e-${k}`} className="mt-1.5 text-sm font-medium text-red-600">{errors[k]}</p> : null)
   const a = (k: Field) => ({ id: `f-${k}`, 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `e-${k}` : undefined })
-  const lbl = 'mb-1.5 block text-sm font-semibold text-navy'
+  const lbl = quick ? 'sr-only' : 'mb-1.5 block text-sm font-semibold text-navy'
   const req = <span className="text-red-600" aria-hidden="true"> *</span>
 
   return (
     <form onSubmit={onSubmit} noValidate className={quick ? '' : 'card p-5 sm:p-8'} aria-label="Lesson enquiry form">
       {!quick && <p className="mb-5 text-sm text-muted"><span className="text-red-600">*</span> Required fields</p>}
       <div className={`grid gap-5 ${compact ? '' : 'sm:grid-cols-2'}`}>
-        <div><label htmlFor="f-fullName" className={lbl}>Full name{req}</label><input {...a('fullName')} className="input" autoComplete="name" value={v.fullName} onChange={(e) => set('fullName', e.target.value)} /><Err k="fullName" /></div>
-        <div><label htmlFor="f-email" className={lbl}>Email address{req}</label><input {...a('email')} type="email" className="input" autoComplete="email" value={v.email} onChange={(e) => set('email', e.target.value)} /><Err k="email" /></div>
-        <div><label htmlFor="f-phone" className={lbl}>Phone number{req}</label><input {...a('phone')} type="tel" className="input" autoComplete="tel" value={v.phone} onChange={(e) => set('phone', e.target.value)} /><Err k="phone" /></div>
-        <div><label htmlFor="f-postcode" className={lbl}>Postcode / area{req}</label><input {...a('postcode')} className="input" autoComplete="postal-code" value={v.postcode} onChange={(e) => set('postcode', e.target.value)} /><Err k="postcode" /></div>
+        <div><label htmlFor="f-fullName" className={lbl}>Full name{req}</label><input {...a('fullName')} placeholder={quick ? 'Your Full Name' : undefined} className="input" autoComplete="name" value={v.fullName} onChange={(e) => set('fullName', e.target.value)} /><Err k="fullName" /></div>
+        <div><label htmlFor="f-email" className={lbl}>Email address{req}</label><input {...a('email')} placeholder={quick ? 'Your Email Address' : undefined} type="email" className="input" autoComplete="email" value={v.email} onChange={(e) => set('email', e.target.value)} /><Err k="email" /></div>
+        {!quick && <div><label htmlFor="f-phone" className={lbl}>Phone number{req}</label><input {...a('phone')} type="tel" className="input" autoComplete="tel" value={v.phone} onChange={(e) => set('phone', e.target.value)} /><Err k="phone" /></div>}
+        <div><label htmlFor="f-postcode" className={lbl}>Postcode / area{req}</label><input {...a('postcode')} placeholder={quick ? 'Your Postcode (e.g. SE23)' : undefined} className="input" autoComplete="postal-code" value={v.postcode} onChange={(e) => set('postcode', e.target.value)} /><Err k="postcode" /></div>
         <div>
           <label htmlFor="f-course" className={lbl}>Preferred course{req}</label>
           <select {...a('course')} className="input" value={v.course} onChange={(e) => set('course', e.target.value)}>
-            <option value="">Select a course</option>
-            <option>Not sure yet</option>
-            {courses.map((c) => <option key={c.slug}>{c.title}</option>)}
+            {!quick && <><option value="">Select a course</option><option>Not sure yet</option></>}
+            {courses.map((c) => <option key={c.slug} value={c.title}>{quick && c.price ? `${c.title} (${c.price} / ${c.duration.replace(' hr', 'hr')})` : c.title}</option>)}
           </select><Err k="course" />
         </div>
         {!quick && (<>
@@ -161,12 +160,12 @@ export default function BookingForm({ compact = false, quick = false }: { compac
         <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
           <label>Company<input tabIndex={-1} autoComplete="off" value={v.company} onChange={(e) => set('company', e.target.value)} /></label>
         </div>
-        <div className="sm:col-span-2">
+        {quick ? <p className="text-xs text-muted">By sending, you agree to us contacting you about this enquiry — see our <Link to="/privacy-policy" className="font-semibold text-navy underline">Privacy Policy</Link>.</p> : <div className="sm:col-span-2">
           <label className="flex items-start gap-3 text-sm text-ink">
             <input id="f-consent" type="checkbox" className="mt-1 size-4 accent-neutral-900" checked={v.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} />
             <span>I agree to HOP Driving School contacting me about this enquiry, as described in the <Link to="/privacy-policy" className="font-semibold text-navy underline">Privacy Policy</Link>.{req}</span>
           </label><Err k="consent" />
-        </div>
+        </div>}
         {siteKey && <div className="sm:col-span-2" ref={tsRef} />}
       </div>
 
@@ -188,8 +187,8 @@ export default function BookingForm({ compact = false, quick = false }: { compac
         </div>
       )}
 
-      <Button type="submit" size="lg" className="mt-6 w-full sm:w-auto" disabled={status === 'loading'}>
-        {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : 'Request a Lesson'}
+      <Button type="submit" size="lg" className={quick ? 'mt-5 w-full !rounded-full' : 'mt-6 w-full sm:w-auto'} disabled={status === 'loading'}>
+        {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : (quick ? 'Send Booking Enquiry' : 'Request a Lesson')}
       </Button>
     </form>
   )

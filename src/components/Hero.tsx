@@ -28,7 +28,7 @@ export default function Hero() {
         </div>
         <motion.div {...fade(0.5)} className="rounded-2xl border-t-4 border-brand bg-white p-6 text-ink shadow-lift sm:p-8">
           <h2 className="text-2xl font-extrabold">Quick Lesson Enquiry</h2>
-          <p className="mb-5 mt-1 text-sm text-muted">Fill in your details and we will reply promptly.</p>
+          <p className="mb-5 mt-1 text-sm text-muted">Fill in your details and we will reply by email promptly.</p>
           <BookingForm compact quick />
         </motion.div>
       </div>
