@@ -11,8 +11,8 @@ export default function CheckDraw({ size = 72 }: { size?: number }) {
   }, [])
   return (
     <svg ref={root} width={size} height={size} viewBox="0 0 72 72" fill="none" aria-hidden="true" className="mx-auto">
-      <circle className="d" cx="36" cy="36" r="30" stroke="#0B0B0B" strokeWidth="4" />
-      <path className="d" d="M22 37l10 10 19-22" stroke="#0B0B0B" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle className="d" cx="36" cy="36" r="30" stroke="#0B1D5C" strokeWidth="4" />
+      <path className="d" d="M22 37l10 10 19-22" stroke="#0B1D5C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

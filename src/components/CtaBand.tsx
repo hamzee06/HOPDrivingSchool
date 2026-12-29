@@ -9,7 +9,7 @@ export default function CtaBand({ title = 'Your Driving Journey Starts Here.', t
   return (
     <section className="bg-white pb-6" aria-labelledby="cta-title">
      <div className="container-x">
-      <div className="on-dark relative overflow-hidden rounded-[28px] bg-navy text-white">
+      <div className="on-dark relative overflow-hidden rounded-[28px] bg-royal text-white">
       <img src="/images/DrivingSchool3-cropped.jpg" alt="" loading="lazy" className="animate-kenburns absolute inset-0 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
       <RouteLine className="pointer-events-none absolute -right-4 bottom-0 hidden h-full w-[42%] md:block" />

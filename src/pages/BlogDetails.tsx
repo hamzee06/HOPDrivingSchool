@@ -27,7 +27,7 @@ export default function BlogDetails() {
         ]}
       />
       <article>
-        <header className="bg-navy text-white">
+        <header className="bg-royal text-white">
           <div className="container-x max-w-4xl py-14 sm:py-20">
             <Link to="/blog" className="text-sm font-semibold text-sky hover:underline">← Back to blog</Link>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-white/70">

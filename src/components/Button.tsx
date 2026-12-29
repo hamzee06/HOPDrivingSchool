@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 type Variant = 'primary' | 'dark' | 'outline' | 'light' | 'ghostLight' | 'white'
 const styles: Record<Variant, string> = {
-  primary: 'bg-brand text-navy hover:bg-brand-600',
+  primary: 'bg-cta text-white hover:bg-cta-600',
   dark: 'bg-navy text-white hover:bg-navy-700',
   outline: 'border border-navy/20 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white',
   light: 'bg-white text-navy hover:bg-mist',

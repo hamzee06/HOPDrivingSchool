@@ -7,7 +7,7 @@ export default function FeaturedCourseCard({ course }: { course: Course }) {
   return (
     <article className="group overflow-hidden rounded-lg bg-white shadow-card">
       <div className="grid grid-cols-2 text-center text-sm font-extrabold">
-        <p className="bg-brand py-2.5 text-navy">{priceLabel(course)}</p>
+        <p className="bg-blue py-2.5 text-white">{priceLabel(course)}</p>
         <p className="bg-navy py-2.5 text-white">{durationLabel(course)}</p>
       </div>
       <div className="grid sm:grid-cols-[0.8fr_1.2fr]">

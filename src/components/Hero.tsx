@@ -9,9 +9,9 @@ export default function Hero() {
   const reduce = useReducedMotion()
   const fade = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: d, ease: [0.22, 1, 0.36, 1] as const } })
   return (
-    <section className="on-dark relative flex min-h-[520px] items-center overflow-hidden bg-navy text-white sm:min-h-[600px]" aria-labelledby="hero-title">
+    <section className="on-dark relative flex min-h-[520px] items-center overflow-hidden bg-royal text-white sm:min-h-[600px]" aria-labelledby="hero-title">
       <ParallaxImage eager src="/images/DrivingSchool2.jpg" alt="View from inside a car during a driving lesson, with the road ahead and a route notebook" amount={6} className="absolute inset-0" pos="50% 62%" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-blue/20" aria-hidden="true" />
       <div className="container-x relative py-16">
         <div className="max-w-2xl">
           <motion.p {...fade(0.1)} className="text-sm font-bold uppercase tracking-[0.2em] text-brand">Welcome To {siteConfig.name}</motion.p>

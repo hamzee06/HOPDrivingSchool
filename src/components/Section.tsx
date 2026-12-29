@@ -18,7 +18,7 @@ export function PageHero({ eyebrow, title, text, crumbs, children }: { eyebrow?:
   return (
     <header className="bg-white pt-3 sm:pt-4">
       <div className="container-x">
-        <div className="on-dark relative overflow-hidden rounded-[28px] bg-navy text-white">
+        <div className="on-dark relative overflow-hidden rounded-[28px] bg-royal text-white">
           <div className="grid-fade pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="animate-drift pointer-events-none absolute -left-20 -top-24 size-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
           <RouteLine className="pointer-events-none absolute -right-6 bottom-0 hidden h-[115%] w-[44%] opacity-90 md:block" />

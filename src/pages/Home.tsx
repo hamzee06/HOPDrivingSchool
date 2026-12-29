@@ -75,7 +75,7 @@ export default function Home() {
       </section>
 
       {/* G. Why */}
-      <section className="on-dark section bg-navy text-white" aria-labelledby="why-h">
+      <section className="on-dark section bg-royal text-white" aria-labelledby="why-h">
         <div className="container-x">
           <SectionHeading center light eyebrow="Why Choose Us" title="Why Learners Choose HOP Driving School" />
           <h2 id="why-h" className="sr-only">Why choose HOP</h2>
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* K. Success stories & gallery */}
-      <section className="on-dark section bg-navy text-white">
+      <section className="on-dark section bg-royal text-white">
         <div className="container-x">
           <SectionHeading center light eyebrow="Success Stories" title="Our Driving Lesson Gallery" />
           <Stagger className="grid gap-4 sm:grid-cols-3">

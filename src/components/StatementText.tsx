@@ -8,7 +8,7 @@ export default function StatementText({ text, className = '' }: { text: string; 
     () =>
       motionSafe(() => {
         const words = ref.current!.querySelectorAll('.st-w')
-        gsap.fromTo(words, { color: '#c9c9c9' }, { color: '#0b0b0b', stagger: 0.12, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 82%', end: 'bottom 48%', scrub: true } })
+        gsap.fromTo(words, { color: '#c9c9c9' }, { color: '#0b1d5c', stagger: 0.12, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 82%', end: 'bottom 48%', scrub: true } })
       }),
     [],
   )
